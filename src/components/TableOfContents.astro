@@ -7,24 +7,43 @@ interface Heading {
 
 interface Props {
   headings: Heading[];
+  title: string;
+  topSlug: string;
   min?: number;
   max?: number;
 }
 
-const { headings, min = 2, max = 3 } = Astro.props;
-const items = headings.filter((heading) => heading.depth >= min && heading.depth <= max);
+const { headings, title, topSlug, min = 2, max = 3 } = Astro.props;
+const items = [
+  { depth: 1, slug: topSlug, text: title },
+  ...headings.filter(
+    (heading) => heading.depth >= min && heading.depth <= max && heading.slug !== topSlug,
+  ),
+];
 ---
 
 {items.length > 0 && (
-  <aside class="right-sidebar" data-toc>
-    <details class="mobile-toc">
-      <summary>本页目录</summary>
-      <nav aria-label="本页目录">
-        {items.map((heading) => (
-          <a href={`#${heading.slug}`} data-depth={heading.depth}>{heading.text}</a>
-        ))}
-      </nav>
-    </details>
+  <aside class="right-sidebar" data-toc data-pagefind-ignore>
+    <nav class="mobile-toc" aria-labelledby="mobile-toc-label">
+      <details>
+        <summary id="mobile-toc-label">
+          <span class="mobile-toc-toggle">
+            本页内容
+            <svg class="mobile-toc-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+          </span>
+          <span class="mobile-toc-current">{items[0]?.text}</span>
+        </summary>
+        <div class="mobile-toc-dropdown">
+          <ul>
+            {items.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`} data-depth={heading.depth}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </nav>
     <nav class="desktop-toc" aria-label="本页目录">
       <p>On this page</p>
       {items.map((heading) => (
@@ -47,19 +66,26 @@ const items = headings.filter((heading) => heading.depth >= min && heading.depth
           .filter((heading): heading is HTMLElement => Boolean(heading));
         const firstHeading = headings[0];
         if (!firstHeading) return;
+        const mobileDetails = document.querySelector<HTMLDetailsElement>(".mobile-toc details");
+        const mobileCurrent = document.querySelector<HTMLElement>(".mobile-toc-current");
 
         let frame = 0;
         const update = () => {
           frame = 0;
-          const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) * 16;
-          const readingLine = headerHeight + 48;
+          const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+          const mobileTocHeight = document.querySelector(".mobile-toc summary")?.getBoundingClientRect().height ?? 0;
+          const readingLine = headerHeight + mobileTocHeight + 32;
           let active = firstHeading;
           for (const heading of headings) {
             if (heading.getBoundingClientRect().top <= readingLine) active = heading;
             else break;
           }
           links.forEach((link) => link.removeAttribute("aria-current"));
-          byId.get(active.id)?.forEach((link) => link.setAttribute("aria-current", "true"));
+          const activeLinks = byId.get(active.id) ?? [];
+          activeLinks.forEach((link) => link.setAttribute("aria-current", "true"));
+          if (mobileCurrent && activeLinks[0]?.textContent) {
+            mobileCurrent.textContent = activeLinks[0].textContent;
+          }
         };
         const schedule = () => {
           if (!frame) frame = requestAnimationFrame(update);
@@ -67,15 +93,36 @@ const items = headings.filter((heading) => heading.depth >= min && heading.depth
         const resizeObserver = new ResizeObserver(schedule);
         const content = document.querySelector(".document-content");
         if (content) resizeObserver.observe(content);
+        document.querySelectorAll<HTMLAnchorElement>(".mobile-toc a:not([data-toc-bound])").forEach((link) => {
+          link.dataset.tocBound = "true";
+          link.addEventListener("click", () => {
+            if (mobileDetails) mobileDetails.open = false;
+          });
+        });
+        const closeOnOutsideClick = (event: MouseEvent) => {
+          if (mobileDetails?.open && !mobileDetails.contains(event.target as Node)) {
+            mobileDetails.open = false;
+          }
+        };
+        const closeOnEscape = (event: KeyboardEvent) => {
+          if (event.key !== "Escape" || !mobileDetails?.open) return;
+          const restoreFocus = mobileDetails.contains(document.activeElement);
+          mobileDetails.open = false;
+          if (restoreFocus) mobileDetails.querySelector<HTMLElement>("summary")?.focus();
+        };
         addEventListener("scroll", schedule, { passive: true });
         addEventListener("resize", schedule);
         addEventListener("pageshow", schedule);
+        addEventListener("click", closeOnOutsideClick);
+        addEventListener("keydown", closeOnEscape);
         cleanupToc = () => {
           if (frame) cancelAnimationFrame(frame);
           resizeObserver.disconnect();
           removeEventListener("scroll", schedule);
           removeEventListener("resize", schedule);
           removeEventListener("pageshow", schedule);
+          removeEventListener("click", closeOnOutsideClick);
+          removeEventListener("keydown", closeOnEscape);
         };
         schedule();
       }

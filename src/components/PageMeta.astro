@@ -1,0 +1,29 @@
+---
+interface Props {
+  wordCount: number;
+  readingMinutes: number;
+  lastUpdated?: Date;
+}
+
+const { wordCount, readingMinutes, lastUpdated } = Astro.props;
+const formattedLastUpdated = lastUpdated?.toLocaleDateString("zh-CN", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+---
+
+<p class="page-meta">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+  <span>{wordCount.toLocaleString("zh-CN")} 字</span>
+  <span aria-hidden="true">·</span>
+  <span>约 {readingMinutes} 分钟</span>
+  {formattedLastUpdated && (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>最近更新：{formattedLastUpdated}</span>
+    </>
+  )}
+</p>

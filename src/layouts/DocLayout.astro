@@ -4,6 +4,7 @@ import type { DocumentGraph, DocumentPage } from "../lib/documents";
 import { findAdjacentPages } from "../lib/documents";
 import BaseLayout from "./BaseLayout.astro";
 import Header from "../components/Header.astro";
+import PageMeta from "../components/PageMeta.astro";
 import PrevNext from "../components/PrevNext.astro";
 import Search from "../components/Search.astro";
 import Sidebar from "../components/Sidebar.astro";
@@ -22,6 +23,8 @@ const toc = page.entry.data.toc;
 const tocEnabled = toc !== false;
 const tocMin = typeof toc === "object" ? toc.minHeadingLevel : 2;
 const tocMax = typeof toc === "object" ? toc.maxHeadingLevel : 3;
+const topHeading = headings.find((heading) => heading.depth === 1);
+const topSlug = topHeading?.slug ?? "_top";
 ---
 
 <BaseLayout title={page.title} description={page.entry.data.description}>
@@ -29,17 +32,19 @@ const tocMax = typeof toc === "object" ? toc.maxHeadingLevel : 3;
   <Sidebar nodes={graph.sidebar} currentId={page.id} />
   <main class="document-shell" data-pagefind-body>
     <article class="document-content">
-      {!hasBodyH1 && <h1>{page.title}</h1>}
+      <PageMeta
+        wordCount={page.wordCount}
+        readingMinutes={page.readingMinutes}
+        {...(page.lastUpdated ? { lastUpdated: page.lastUpdated } : {})}
+      />
+      {!hasBodyH1 && <h1 id="_top">{page.title}</h1>}
       {page.entry.data.description && <p class="document-description">{page.entry.data.description}</p>}
       <slot />
-      {page.lastUpdated && (
-        <p class="last-updated">
-          最后更新于 <time datetime={page.lastUpdated.toISOString()}>{page.lastUpdated.toLocaleDateString("zh-CN")}</time>
-        </p>
-      )}
       <PrevNext previous={adjacent.previous} next={adjacent.next} />
     </article>
   </main>
-  {tocEnabled && <TableOfContents headings={headings} min={tocMin} max={tocMax} />}
+  {tocEnabled && (
+    <TableOfContents headings={headings} title={page.title} topSlug={topSlug} min={tocMin} max={tocMax} />
+  )}
   <Search />
 </BaseLayout>

@@ -12,6 +12,8 @@ export interface DocumentPage {
   pathname: string;
   title: string;
   entry: DocsEntry;
+  wordCount: number;
+  readingMinutes: number;
   lastUpdated?: Date;
 }
 
@@ -77,14 +79,28 @@ function toDocumentPage(entry: DocsEntry): DocumentPage {
 
   const id = normalizeDocumentId(entry.id);
   const lastUpdated = entry.filePath ? gitLastUpdated(entry.filePath) : undefined;
+  const { wordCount, readingMinutes } = getReadingStats(entry.body ?? "");
   return {
     id,
     route: documentIdToRoute(id),
     pathname: documentIdToPathname(id),
     title,
     entry,
+    wordCount,
+    readingMinutes,
     ...(lastUpdated ? { lastUpdated } : {}),
   };
+}
+
+function getReadingStats(source: string): { wordCount: number; readingMinutes: number } {
+  const text = source
+    .replace(/^---[\s\S]*?---/, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/import\s+[\s\S]*?;\s*/g, " ");
+  const words = text.match(/[\u3400-\u9fff]|[a-zA-Z0-9_-]+/g) ?? [];
+  const wordCount = words.length;
+  return { wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 275)) };
 }
 
 function resolveSidebar(
@@ -197,7 +213,8 @@ function gitLastUpdated(filePath: string): Date | undefined {
   if (gitDateCache.has(absolutePath)) return gitDateCache.get(absolutePath);
 
   try {
-    const value = execFileSync("git", ["log", "-1", "--format=%cI", "--", absolutePath], {
+    const repositoryPath = path.relative(process.cwd(), absolutePath);
+    const value = execFileSync("git", ["log", "-1", "--format=%cI", "--", repositoryPath], {
       cwd: process.cwd(),
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],

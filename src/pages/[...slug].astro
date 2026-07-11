@@ -26,7 +26,7 @@ const layout = page.entry.data.layout;
 ---
 
 {layout === "home" ? (
-  <HomeLayout page={page}><Content /></HomeLayout>
+  <HomeLayout page={page} graph={graph}><Content /></HomeLayout>
 ) : layout === "index" ? (
   <IndexLayout page={page} graph={graph} headings={headings}><Content /></IndexLayout>
 ) : (

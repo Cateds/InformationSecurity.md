@@ -5,13 +5,18 @@ import SidebarTree from "./SidebarTree.astro";
 interface Props {
   nodes: ResolvedSidebarNode[];
   currentId: string;
+  mobileOnly?: boolean;
 }
 
-const { nodes, currentId } = Astro.props;
+const { nodes, currentId, mobileOnly = false } = Astro.props;
 ---
 
-<div class="sidebar-backdrop" data-sidebar-backdrop></div>
-<aside class="left-sidebar" data-sidebar aria-label="课程目录">
+<aside
+  class:list={["left-sidebar", { "mobile-only-sidebar": mobileOnly }]}
+  id="course-sidebar"
+  data-sidebar
+  aria-label="课程目录"
+>
   <nav class="sidebar-scroll">
     <p class="sidebar-kicker">Course notes</p>
     <SidebarTree nodes={nodes} currentId={currentId} />

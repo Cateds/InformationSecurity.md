@@ -108,29 +108,45 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 
         const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
         const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
-        const backdrop = document.querySelector<HTMLElement>("[data-sidebar-backdrop]");
-        const closeMenu = () => {
-          menuButton?.setAttribute("aria-expanded", "false");
-          sidebar?.removeAttribute("data-open");
-          backdrop?.removeAttribute("data-open");
+        const setMenuState = (open: boolean) => {
+          menuButton?.setAttribute("aria-expanded", String(open));
+          menuButton?.setAttribute("aria-label", open ? "关闭课程目录" : "打开课程目录");
+          sidebar?.toggleAttribute("data-open", open);
+          root.toggleAttribute("data-mobile-menu-open", open);
+          document.querySelectorAll<HTMLElement>("main, [data-toc]").forEach((element) => {
+            element.inert = open;
+          });
         };
-        if (menuButton && !menuButton.dataset.bound) {
-          menuButton.dataset.bound = "true";
+        const closeMenu = (restoreFocus = true) => {
+          setMenuState(false);
+          if (restoreFocus) menuButton?.focus({ preventScroll: true });
+        };
+
+        if (menuButton && !menuButton.dataset.menuBound) {
+          menuButton.dataset.menuBound = "true";
           menuButton.addEventListener("click", () => {
-            const open = menuButton.getAttribute("aria-expanded") !== "true";
-            menuButton.setAttribute("aria-expanded", String(open));
-            sidebar?.toggleAttribute("data-open", open);
-            backdrop?.toggleAttribute("data-open", open);
+            setMenuState(menuButton.getAttribute("aria-expanded") !== "true");
           });
         }
-        if (backdrop && !backdrop.dataset.bound) {
-          backdrop.dataset.bound = "true";
-          backdrop.addEventListener("click", closeMenu);
-        }
-        sidebar?.querySelectorAll<HTMLAnchorElement>("a:not([data-menu-bound])").forEach((link) => {
-          link.dataset.menuBound = "true";
-          link.addEventListener("click", closeMenu);
-        });
+        setMenuState(false);
+
+        const navigationWindow = window as Window & { __mobileNavigationCleanup?: () => void };
+        navigationWindow.__mobileNavigationCleanup?.();
+        const desktopViewport = matchMedia("(min-width: 50.001rem)");
+        const closeMenuOnDesktop = () => {
+          if (desktopViewport.matches) closeMenu(false);
+        };
+        const closeMenuOnEscape = (event: KeyboardEvent) => {
+          if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+            closeMenu();
+          }
+        };
+        desktopViewport.addEventListener("change", closeMenuOnDesktop);
+        addEventListener("keydown", closeMenuOnEscape);
+        navigationWindow.__mobileNavigationCleanup = () => {
+          desktopViewport.removeEventListener("change", closeMenuOnDesktop);
+          removeEventListener("keydown", closeMenuOnEscape);
+        };
 
         document.querySelectorAll<HTMLElement>(".document-content pre:has(code)").forEach((pre) => {
           if (!pre.querySelector("[data-copy-code]")) {
