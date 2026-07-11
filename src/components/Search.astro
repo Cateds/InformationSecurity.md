@@ -1,0 +1,98 @@
+<dialog class="search-dialog" data-search-dialog>
+  <div class="search-panel">
+    <form method="dialog" class="search-heading">
+      <label for="site-search">搜索课程笔记</label>
+      <button type="submit" aria-label="关闭搜索">Esc</button>
+    </form>
+    <input id="site-search" type="search" autocomplete="off" placeholder="输入标题、概念或公式说明…" data-search-input />
+    <div class="search-results" data-search-results>
+      <p class="search-empty">输入关键词开始搜索。</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  interface PagefindEntry {
+    url: string;
+    excerpt: string;
+    meta: { title: string };
+  }
+
+  interface PagefindResult {
+    data(): Promise<PagefindEntry>;
+  }
+
+  interface PagefindApi {
+    init(): Promise<void>;
+    search(query: string): Promise<{ results: PagefindResult[] }>;
+  }
+
+  const base = import.meta.env.BASE_URL;
+  let pagefind: PagefindApi | undefined;
+
+  async function getPagefind() {
+    if (pagefind) return pagefind;
+    try {
+      pagefind = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`) as PagefindApi;
+      await pagefind.init();
+      return pagefind;
+    } catch {
+      return null;
+    }
+  }
+
+  function initializeSearch() {
+    const dialog = document.querySelector("[data-search-dialog]");
+    const input = document.querySelector("[data-search-input]");
+    const results = document.querySelector("[data-search-results]");
+    const openButtons = document.querySelectorAll("[data-search-open]");
+    if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement) || !(results instanceof HTMLElement)) return;
+
+    const open = () => {
+      dialog.showModal();
+      requestAnimationFrame(() => input.focus());
+    };
+    openButtons.forEach((button) => {
+      if (!(button instanceof HTMLElement) || button.dataset.searchBound) return;
+      button.dataset.searchBound = "true";
+      button.addEventListener("click", open);
+    });
+
+    if (input.dataset.searchBound) return;
+    input.dataset.searchBound = "true";
+    input.addEventListener("input", async () => {
+      const query = input.value.trim();
+      if (!query) {
+        results.innerHTML = '<p class="search-empty">输入关键词开始搜索。</p>';
+        return;
+      }
+      const api = await getPagefind();
+      if (!api) {
+        results.innerHTML = '<p class="search-empty">完整搜索将在生产构建后可用。</p>';
+        return;
+      }
+      const search = await api.search(query);
+      const entries = await Promise.all(search.results.slice(0, 12).map((item) => item.data()));
+      results.replaceChildren(...entries.map((entry) => {
+        const link = document.createElement("a");
+        link.className = "search-result";
+        link.href = entry.url;
+        const title = document.createElement("strong");
+        title.textContent = entry.meta.title;
+        const excerpt = document.createElement("span");
+        excerpt.innerHTML = entry.excerpt;
+        link.append(title, excerpt);
+        return link;
+      }));
+      if (!entries.length) results.innerHTML = '<p class="search-empty">没有匹配内容。</p>';
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      document.querySelector<HTMLButtonElement>("[data-search-open]")?.click();
+    }
+  });
+  document.addEventListener("astro:page-load", initializeSearch);
+</script>

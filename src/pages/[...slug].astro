@@ -1,0 +1,34 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import siteConfig from "../../site.config";
+import { createDocumentGraph, type DocumentGraph, type DocumentPage } from "../lib/documents";
+import DocLayout from "../layouts/DocLayout.astro";
+import HomeLayout from "../layouts/HomeLayout.astro";
+import IndexLayout from "../layouts/IndexLayout.astro";
+
+interface Props {
+  page: DocumentPage;
+  graph: DocumentGraph;
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection("docs");
+  const graph = createDocumentGraph(entries, siteConfig);
+  return graph.pages.map((page) => ({
+    params: { slug: page.route || undefined },
+    props: { page, graph },
+  }));
+}
+
+const { page, graph } = Astro.props;
+const { Content, headings } = await render(page.entry as CollectionEntry<"docs">);
+const layout = page.entry.data.layout;
+---
+
+{layout === "home" ? (
+  <HomeLayout page={page}><Content /></HomeLayout>
+) : layout === "index" ? (
+  <IndexLayout page={page} graph={graph} headings={headings}><Content /></IndexLayout>
+) : (
+  <DocLayout page={page} graph={graph} headings={headings}><Content /></DocLayout>
+)}

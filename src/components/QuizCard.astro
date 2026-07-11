@@ -1,0 +1,9 @@
+---
+import QuizCardIsland, { type QuizCardProps } from "./QuizCardIsland";
+
+const props = Astro.props as QuizCardProps;
+---
+
+<QuizCardIsland {...props} client:visible>
+  <div class="quiz-reference"><slot /></div>
+</QuizCardIsland>

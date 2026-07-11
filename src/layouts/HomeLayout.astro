@@ -1,0 +1,50 @@
+---
+import type { DocumentPage } from "../lib/documents";
+import { withBase } from "../config";
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import HeroVisual from "../components/HeroVisual.astro";
+import Search from "../components/Search.astro";
+
+interface Props {
+  page: DocumentPage;
+}
+
+const { page } = Astro.props;
+const hero = page.entry.data.hero;
+const base = import.meta.env.BASE_URL;
+type HeroAction = { label: string; href: string; primary?: boolean | undefined };
+---
+
+<BaseLayout title={page.title} description={page.entry.data.description}>
+  <Header />
+  <main class="home-shell" data-pagefind-body>
+    <section class="home-hero">
+      <div class="hero-copy">
+        <h1>
+          <span class="hero-title-main">{hero?.title ?? page.title}</span>
+          {hero?.eyebrow && <span class="hero-title-sub">{hero.eyebrow}</span>}
+        </h1>
+        {hero?.tagline && <p class="hero-tagline">{hero.tagline}</p>}
+        {hero?.actions && (
+          <div class="hero-actions">
+            {hero.actions.map((action: HeroAction) => (
+              <a
+                class:list={["hero-action", { primary: action.primary }]}
+                href={withBase(action.href, base)}
+                data-astro-prefetch={!action.href.startsWith("http")}
+              >
+                {action.label}<span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {hero?.visual && <HeroVisual kind={hero.visual} />}
+    </section>
+    <article class="home-content">
+      <slot />
+    </article>
+  </main>
+  <Search />
+</BaseLayout>

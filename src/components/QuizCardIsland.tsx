@@ -1,0 +1,65 @@
+import { For, Show, createSignal, type JSX } from "solid-js";
+
+export interface QuizOption {
+  id: string;
+  text: string;
+}
+
+export interface QuizCardProps {
+  id?: string;
+  number?: string;
+  prompt: string;
+  answer: string;
+  answerLabel?: string;
+  options: QuizOption[];
+  answerNote?: string;
+  review?: boolean;
+  children?: JSX.Element;
+}
+
+export default function QuizCard(props: QuizCardProps) {
+  const [selected, setSelected] = createSignal<string>();
+  const answer = () => props.answer.trim().toUpperCase();
+  const answered = () => selected() !== undefined;
+
+  return (
+    <section class="quiz-card" classList={{ answered: answered() }} id={props.id}>
+      <p class="question-title">
+        <Show when={props.number}><strong>{props.number}</strong></Show>
+        <span innerHTML={props.prompt} />
+      </p>
+      <div class="quiz-options">
+        <For each={props.options}>
+          {(option) => {
+            const optionId = option.id.toUpperCase();
+            return (
+              <button
+                type="button"
+                class="quiz-option"
+                classList={{
+                  correct: answered() && optionId === answer(),
+                  incorrect: answered() && selected() === optionId && optionId !== answer(),
+                  muted: answered() && selected() !== optionId && optionId !== answer(),
+                }}
+                disabled={answered()}
+                onClick={() => setSelected(optionId)}
+              >
+                <span class="quiz-option-letter">{optionId}</span>
+                <span innerHTML={option.text} />
+              </button>
+            );
+          }}
+        </For>
+      </div>
+      <div class="quiz-explanation" aria-live="polite">
+        <p>
+          <strong class="quiz-answer">
+            参考答案：{props.answerLabel ?? answer()}{props.review ? "（需人工复核）" : ""}
+          </strong>
+        </p>
+        <Show when={props.answerNote}>{(note) => <p innerHTML={note()} />}</Show>
+        {props.children}
+      </div>
+    </section>
+  );
+}

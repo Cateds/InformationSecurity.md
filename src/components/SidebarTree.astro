@@ -1,0 +1,33 @@
+---
+import type { ResolvedSidebarNode } from "../lib/documents";
+import { withBase } from "../config";
+
+interface Props {
+  nodes: ResolvedSidebarNode[];
+  currentId: string;
+}
+
+const { nodes, currentId } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ul class="sidebar-tree">
+  {nodes.map((node) => node.type === "page" ? (
+    <li>
+      <a
+        href={withBase(node.page.pathname, base)}
+        aria-current={node.page.id === currentId ? "page" : undefined}
+        data-astro-prefetch
+      >
+        {node.label}
+      </a>
+    </li>
+  ) : (
+    <li class="sidebar-group">
+      <details open={!node.collapsed}>
+        <summary>{node.label}</summary>
+        <Astro.self nodes={node.items} currentId={currentId} />
+      </details>
+    </li>
+  ))}
+</ul>

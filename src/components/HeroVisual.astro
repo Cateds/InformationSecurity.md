@@ -1,0 +1,58 @@
+---
+interface Props {
+  kind: "security";
+}
+
+const { kind } = Astro.props;
+---
+
+{kind === "security" && (
+  <div class="security-figure" aria-label="多层防御架构示意图">
+    <div class="security-meta">
+      <span>defense grid</span>
+      <span class="security-status"><i aria-hidden="true"></i> secured</span>
+    </div>
+    <svg viewBox="0 0 440 440" role="img" aria-hidden="true">
+      <path class="security-grid" d="M40 40H400M40 100H400M40 160H400M40 220H400M40 280H400M40 340H400M40 400H400M40 40V400M100 40V400M160 40V400M220 40V400M280 40V400M340 40V400M400 40V400" />
+
+      <circle class="security-ring security-ring-outer" cx="220" cy="220" r="160" />
+      <circle class="security-ring" cx="220" cy="220" r="105" />
+      <circle class="security-ring security-ring-inner" cx="220" cy="220" r="55" />
+
+      <circle class="security-core" cx="220" cy="220" r="9" />
+
+      <line class="security-link" x1="220" y1="60" x2="220" y2="220" />
+      <line class="security-link" x1="380" y1="220" x2="220" y2="220" />
+      <line class="security-link" x1="220" y1="380" x2="220" y2="220" />
+      <line class="security-link" x1="60" y1="220" x2="220" y2="220" />
+
+      <g class="security-node">
+        <circle cx="220" cy="60" r="14" />
+        <circle cx="220" cy="60" r="4.5" />
+      </g>
+      <g class="security-node">
+        <circle cx="380" cy="220" r="14" />
+        <circle cx="380" cy="220" r="4.5" />
+      </g>
+      <g class="security-node">
+        <circle cx="220" cy="380" r="14" />
+        <circle cx="220" cy="380" r="4.5" />
+      </g>
+      <g class="security-node">
+        <circle cx="60" cy="220" r="14" />
+        <circle cx="60" cy="220" r="4.5" />
+      </g>
+
+      <g class="security-packets">
+        <rect class="security-packet" x="214" y="130" width="12" height="8" rx="2" />
+        <rect class="security-packet" x="294" y="216" width="12" height="8" rx="2" />
+        <rect class="security-packet" x="214" y="300" width="12" height="8" rx="2" />
+        <rect class="security-packet" x="134" y="216" width="12" height="8" rx="2" />
+      </g>
+
+      <text x="220" y="425" text-anchor="middle">PERIMETER</text>
+      <text x="220" y="252" text-anchor="middle">ASSET</text>
+    </svg>
+    <div class="security-axis"><span>scan 01</span><span>integrity: verified</span></div>
+  </div>
+)}

@@ -1,0 +1,45 @@
+---
+import type { MarkdownHeading } from "astro";
+import type { DocumentGraph, DocumentPage } from "../lib/documents";
+import { findAdjacentPages } from "../lib/documents";
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import PrevNext from "../components/PrevNext.astro";
+import Search from "../components/Search.astro";
+import Sidebar from "../components/Sidebar.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+
+interface Props {
+  page: DocumentPage;
+  graph: DocumentGraph;
+  headings: MarkdownHeading[];
+}
+
+const { page, graph, headings } = Astro.props;
+const adjacent = findAdjacentPages(graph.orderedPages, page.id);
+const hasBodyH1 = headings.some((heading) => heading.depth === 1);
+const toc = page.entry.data.toc;
+const tocEnabled = toc !== false;
+const tocMin = typeof toc === "object" ? toc.minHeadingLevel : 2;
+const tocMax = typeof toc === "object" ? toc.maxHeadingLevel : 3;
+---
+
+<BaseLayout title={page.title} description={page.entry.data.description}>
+  <Header />
+  <Sidebar nodes={graph.sidebar} currentId={page.id} />
+  <main class="document-shell" data-pagefind-body>
+    <article class="document-content">
+      {!hasBodyH1 && <h1>{page.title}</h1>}
+      {page.entry.data.description && <p class="document-description">{page.entry.data.description}</p>}
+      <slot />
+      {page.lastUpdated && (
+        <p class="last-updated">
+          最后更新于 <time datetime={page.lastUpdated.toISOString()}>{page.lastUpdated.toLocaleDateString("zh-CN")}</time>
+        </p>
+      )}
+      <PrevNext previous={adjacent.previous} next={adjacent.next} />
+    </article>
+  </main>
+  {tocEnabled && <TableOfContents headings={headings} min={tocMin} max={tocMax} />}
+  <Search />
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import type { DocumentPage } from "../lib/documents";
+import { withBase } from "../config";
+
+interface Props {
+  previous?: DocumentPage | undefined;
+  next?: DocumentPage | undefined;
+}
+
+const { previous, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+{(previous || next) && (
+  <nav class="prev-next" aria-label="前后章节">
+    {previous ? (
+      <a class="previous" href={withBase(previous.pathname, base)} data-astro-prefetch>
+        <small>上一篇</small><span>{previous.title}</span>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a class="next" href={withBase(next.pathname, base)} data-astro-prefetch>
+        <small>下一篇</small><span>{next.title}</span>
+      </a>
+    ) : <span />}
+  </nav>
+)}

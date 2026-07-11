@@ -1,0 +1,57 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+  min?: number;
+  max?: number;
+}
+
+const { headings, min = 2, max = 3 } = Astro.props;
+const items = headings.filter((heading) => heading.depth >= min && heading.depth <= max);
+---
+
+{items.length > 0 && (
+  <aside class="right-sidebar" data-toc>
+    <details class="mobile-toc">
+      <summary>本页目录</summary>
+      <nav aria-label="本页目录">
+        {items.map((heading, index) => (
+          <a href={`#${heading.slug}`} data-depth={heading.depth} aria-current={index === 0 ? "true" : undefined}>{heading.text}</a>
+        ))}
+      </nav>
+    </details>
+    <nav class="desktop-toc" aria-label="本页目录">
+      <p>On this page</p>
+      {items.map((heading, index) => (
+        <a href={`#${heading.slug}`} data-depth={heading.depth} aria-current={index === 0 ? "true" : undefined}>{heading.text}</a>
+      ))}
+    </nav>
+    <script>
+      function initializeToc() {
+        const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a[href^='#']")];
+        const headings = links
+          .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+          .filter((heading): heading is HTMLElement => Boolean(heading));
+        if (!headings.length) return;
+        const byId = new Map<string, HTMLAnchorElement[]>();
+        links.forEach((link) => {
+          const id = decodeURIComponent(link.hash.slice(1));
+          byId.set(id, [...(byId.get(id) ?? []), link]);
+        });
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (!visible) return;
+          links.forEach((link) => link.removeAttribute("aria-current"));
+          byId.get(visible.target.id)?.forEach((link) => link.setAttribute("aria-current", "true"));
+        }, { rootMargin: "-15% 0px -70%", threshold: 0 });
+        headings.forEach((heading) => observer.observe(heading));
+      }
+      document.addEventListener("astro:page-load", initializeToc);
+    </script>
+  </aside>
+)}
