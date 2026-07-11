@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from "astro";
-import type { DocumentGraph, DocumentPage, ResolvedSidebarNode } from "../lib/documents";
-import { withBase } from "../config";
+import type { DocumentGraph, DocumentPage, ResolvedSidebarNode, ResolvedSidebarPage } from "../lib/documents";
+import CourseIndex from "../components/CourseIndex.astro";
 import DocLayout from "./DocLayout.astro";
 
 interface Props {
@@ -11,28 +11,19 @@ interface Props {
 }
 
 const { page, graph, headings } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const groups = graph.sidebar.filter(
-  (node): node is Extract<ResolvedSidebarNode, { type: "group" }> => node.type === "group",
-);
+
+function collectPages(nodes: ResolvedSidebarNode[]): ResolvedSidebarPage[] {
+  return nodes.flatMap((node) => node.type === "page" ? [node] : collectPages(node.items));
+}
+
+const groups = graph.sidebar.flatMap((node) => {
+  if (node.type !== "group") return [];
+  const pages = collectPages(node.items).filter((item) => item.page.id !== page.id);
+  return pages.length > 0 ? [{ label: node.label, pages }] : [];
+});
 ---
 
 <DocLayout page={page} graph={graph} headings={headings}>
   <slot />
-  <div class="course-index">
-    {groups.map((group) => (
-      <section class="index-group">
-        <p class="index-label">{group.label}</p>
-        <div class="index-links">
-          {group.items.flatMap((item) => item.type === "page" ? [item] : []).map((item, index) => (
-            <a href={withBase(item.page.pathname, base)} data-astro-prefetch>
-              <span class="index-number">{String(index + 1).padStart(2, "0")}</span>
-              <span><strong>{item.label}</strong><small>{item.page.entry.data.description}</small></span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    ))}
-  </div>
+  <CourseIndex groups={groups} />
 </DocLayout>

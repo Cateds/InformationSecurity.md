@@ -18,6 +18,7 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
+    "card-bg": z.string().optional(),
     layout: z.enum(["doc", "home", "index"]).default("doc"),
     hero: z
       .object({
