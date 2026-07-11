@@ -20,36 +20,64 @@ const items = headings.filter((heading) => heading.depth >= min && heading.depth
     <details class="mobile-toc">
       <summary>本页目录</summary>
       <nav aria-label="本页目录">
-        {items.map((heading, index) => (
-          <a href={`#${heading.slug}`} data-depth={heading.depth} aria-current={index === 0 ? "true" : undefined}>{heading.text}</a>
+        {items.map((heading) => (
+          <a href={`#${heading.slug}`} data-depth={heading.depth}>{heading.text}</a>
         ))}
       </nav>
     </details>
     <nav class="desktop-toc" aria-label="本页目录">
       <p>On this page</p>
-      {items.map((heading, index) => (
-        <a href={`#${heading.slug}`} data-depth={heading.depth} aria-current={index === 0 ? "true" : undefined}>{heading.text}</a>
+      {items.map((heading) => (
+        <a href={`#${heading.slug}`} data-depth={heading.depth}>{heading.text}</a>
       ))}
     </nav>
     <script>
+      let cleanupToc: (() => void) | undefined;
+
       function initializeToc() {
+        cleanupToc?.();
         const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a[href^='#']")];
-        const headings = links
-          .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-          .filter((heading): heading is HTMLElement => Boolean(heading));
-        if (!headings.length) return;
         const byId = new Map<string, HTMLAnchorElement[]>();
         links.forEach((link) => {
           const id = decodeURIComponent(link.hash.slice(1));
           byId.set(id, [...(byId.get(id) ?? []), link]);
         });
-        const observer = new IntersectionObserver((entries) => {
-          const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-          if (!visible) return;
+        const headings = [...byId.keys()]
+          .map((id) => document.getElementById(id))
+          .filter((heading): heading is HTMLElement => Boolean(heading));
+        const firstHeading = headings[0];
+        if (!firstHeading) return;
+
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) * 16;
+          const readingLine = headerHeight + 48;
+          let active = firstHeading;
+          for (const heading of headings) {
+            if (heading.getBoundingClientRect().top <= readingLine) active = heading;
+            else break;
+          }
           links.forEach((link) => link.removeAttribute("aria-current"));
-          byId.get(visible.target.id)?.forEach((link) => link.setAttribute("aria-current", "true"));
-        }, { rootMargin: "-15% 0px -70%", threshold: 0 });
-        headings.forEach((heading) => observer.observe(heading));
+          byId.get(active.id)?.forEach((link) => link.setAttribute("aria-current", "true"));
+        };
+        const schedule = () => {
+          if (!frame) frame = requestAnimationFrame(update);
+        };
+        const resizeObserver = new ResizeObserver(schedule);
+        const content = document.querySelector(".document-content");
+        if (content) resizeObserver.observe(content);
+        addEventListener("scroll", schedule, { passive: true });
+        addEventListener("resize", schedule);
+        addEventListener("pageshow", schedule);
+        cleanupToc = () => {
+          if (frame) cancelAnimationFrame(frame);
+          resizeObserver.disconnect();
+          removeEventListener("scroll", schedule);
+          removeEventListener("resize", schedule);
+          removeEventListener("pageshow", schedule);
+        };
+        schedule();
       }
       document.addEventListener("astro:page-load", initializeToc);
     </script>

@@ -74,6 +74,10 @@ html {
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
 }
 
+html[data-restore-scroll] body {
+  visibility: hidden;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -1465,7 +1469,7 @@ pre:hover .copy-code,
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
   }
 
-  .document-content > :where(h1, h2, h3, p, ul, ol, blockquote, pre, table, figure),
+  .document-content > :where(h1, h2, h3, p, ul, ol, blockquote, pre, table, figure, details),
   .home-hero > * {
     animation: content-enter 300ms ease-out both;
   }

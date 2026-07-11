@@ -49,10 +49,47 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     </script>
+    <script is:inline>
+      (() => {
+        try {
+          const navigation = performance.getEntriesByType("navigation")[0];
+          const key = `course-docs-scroll:${location.pathname}${location.search}`;
+          const saved = Number(sessionStorage.getItem(key));
+          if (navigation?.type === "reload" && Number.isFinite(saved) && saved > 0) {
+            history.scrollRestoration = "manual";
+            document.documentElement.dataset.restoreScroll = String(saved);
+          }
+        } catch {
+          // Native scroll restoration remains available when storage is blocked.
+        }
+      })();
+    </script>
     <ClientRouter fallback="animate" />
   </head>
   <body>
     <slot />
+    <script is:inline>
+      (() => {
+        try {
+          const detailsKey = `course-docs-details:${location.pathname}`;
+          const savedDetails = JSON.parse(localStorage.getItem(detailsKey) ?? "[]");
+          document.querySelectorAll(".document-content details").forEach((details, index) => {
+            if (typeof savedDetails[index] === "boolean") details.open = savedDetails[index];
+          });
+        } catch {
+          // Invalid or unavailable storage falls back to Markdown defaults.
+        }
+
+        const savedScroll = Number(document.documentElement.dataset.restoreScroll);
+        if (!Number.isFinite(savedScroll) || savedScroll <= 0) return;
+        const restore = () => scrollTo(0, savedScroll);
+        restore();
+        requestAnimationFrame(() => {
+          restore();
+          requestAnimationFrame(() => document.documentElement.removeAttribute("data-restore-scroll"));
+        });
+      })();
+    </script>
     <script>
       function initializeGlobalControls() {
         const root = document.documentElement;
@@ -117,6 +154,46 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
               button.dataset.copied = "false";
               button.textContent = "复制";
             }, 1600);
+          });
+        });
+
+        const stateWindow = window as Window & { __courseScrollPersistenceBound?: boolean };
+        if (!stateWindow.__courseScrollPersistenceBound) {
+          stateWindow.__courseScrollPersistenceBound = true;
+          let scrollFrame = 0;
+          const persistScroll = () => {
+            scrollFrame = 0;
+            try {
+              const key = `course-docs-scroll:${location.pathname}${location.search}`;
+              sessionStorage.setItem(key, String(Math.round(scrollY)));
+            } catch {
+              // Ignore unavailable session storage.
+            }
+          };
+          addEventListener("scroll", () => {
+            if (!scrollFrame) scrollFrame = requestAnimationFrame(persistScroll);
+          }, { passive: true });
+          addEventListener("pagehide", persistScroll);
+        }
+
+        const documentDetails = [...document.querySelectorAll<HTMLDetailsElement>(".document-content details")];
+        const detailsKey = `course-docs-details:${location.pathname}`;
+        let savedDetails: unknown[] = [];
+        try {
+          savedDetails = JSON.parse(localStorage.getItem(detailsKey) ?? "[]");
+        } catch {
+          // Invalid or unavailable storage falls back to Markdown defaults.
+        }
+        documentDetails.forEach((details, index) => {
+          if (typeof savedDetails[index] === "boolean") details.open = savedDetails[index];
+          if (details.dataset.stateBound) return;
+          details.dataset.stateBound = "true";
+          details.addEventListener("toggle", () => {
+            try {
+              localStorage.setItem(detailsKey, JSON.stringify(documentDetails.map((item) => item.open)));
+            } catch {
+              // Ignore unavailable local storage.
+            }
           });
         });
 
