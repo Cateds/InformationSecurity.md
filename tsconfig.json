@@ -6,7 +6,7 @@
     "lib": ["DOM", "ES2023"],
     "target": "ES2022",
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "paths": {
       "@components/*": ["./src/components/*"],
       "@lib/*": ["./src/lib/*"],
@@ -14,4 +14,10 @@
     },
     "types": ["astro/client", "bun", "node"],
   },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ]
 }

@@ -76,8 +76,8 @@ function rewriteLink(
   const id = filePathToDocumentId(target, docsRoot);
   const route = documentIdToPathname(id);
   const rewrittenUrl = `${withBase(route, base)}${suffix}`;
-  if (node.type === "link") ctx.setProperty(node, "url", rewrittenUrl);
-  else ctx.setProperty(node, "url", rewrittenUrl);
+  if (node.type === "link") ctx.setField(node, "url", rewrittenUrl);
+  else ctx.setField(node, "url", rewrittenUrl);
 }
 
 function validateAsset(
