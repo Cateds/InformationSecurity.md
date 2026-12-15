@@ -1,4 +1,5 @@
-import { For, Show, createSignal, type JSX } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export interface QuizOption {
   id: string;
@@ -23,7 +24,7 @@ export default function QuizCard(props: QuizCardProps) {
   const answered = () => selected() !== undefined;
 
   return (
-    <section class="quiz-card" classList={{ answered: answered() }} id={props.id}>
+    <section class={["quiz-card", { answered: answered() }]} id={props.id}>
       <p class="question-title">
         <Show when={props.number}><strong>{props.number}</strong></Show>
         <span innerHTML={props.prompt} />
@@ -35,12 +36,14 @@ export default function QuizCard(props: QuizCardProps) {
             return (
               <button
                 type="button"
-                class="quiz-option"
-                classList={{
-                  correct: answered() && optionId === answer(),
-                  incorrect: answered() && selected() === optionId && optionId !== answer(),
-                  muted: answered() && selected() !== optionId && optionId !== answer(),
-                }}
+                class={[
+                  "quiz-option",
+                  {
+                    correct: answered() && optionId === answer(),
+                    incorrect: answered() && selected() === optionId && optionId !== answer(),
+                    muted: answered() && selected() !== optionId && optionId !== answer(),
+                  },
+                ]}
                 disabled={answered()}
                 onClick={() => setSelected(optionId)}
               >
