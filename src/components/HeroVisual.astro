@@ -7,99 +7,55 @@ const { kind } = Astro.props;
 ---
 
 {kind === "security" && (
-  <figure class="cipher-blueprint" aria-label="密码学与分布式共识架构蓝图">
-    <div class="blueprint-bar">
-      <span>spec · UESTC4036 / crypto + dlt</span>
-      <span class="blueprint-status"><i aria-hidden="true"></i> verified</span>
-    </div>
-    <div class="blueprint-body">
-      <svg viewBox="0 0 460 320" role="img" aria-hidden="true">
-        {/* Layer 1: Symmetric / Asymmetric Cryptographic Pipeline */}
-        <text class="bp-sublabel" x="20" y="24">01 / CRYPTOGRAPHIC PRIMITIVES &amp; PROTOCOLS</text>
+  <figure class="hero-emblem" aria-label="信息安全课程视觉图示">
+    <svg viewBox="0 0 420 340" fill="none" role="img" aria-hidden="true">
+      {/* Subtle blueprint drafting corners */}
+      <path class="emblem-tick" d="M22 38V22h16M398 38V22h-16M22 302v16h16M398 302v16h-16" />
 
-        {/* Plaintext Block */}
-        <rect class="bp-frame" x="20" y="40" width="96" height="58" rx="4" />
-        <text class="bp-label" x="32" y="62">Plaintext</text>
-        <text class="bp-sublabel" x="32" y="80">M ∈ &#123;0,1&#125;ⁿ</text>
+      {/* Concentric defense & consensus orbits */}
+      <circle class="emblem-orbit-outer" cx="210" cy="170" r="132" />
+      <circle class="emblem-orbit-mid" cx="210" cy="170" r="94" />
+      <circle class="emblem-orbit-inner" cx="210" cy="170" r="56" />
 
-        {/* Wire 1 -> Cipher */}
-        <line class="bp-wire-accent" x1="116" y1="69" x2="156" y2="69" />
-        <circle class="bp-dot bp-pulse" cx="136" cy="69" r="3" />
+      {/* Crosshair axis ticks */}
+      <line class="emblem-axis" x1="60" y1="170" x2="96" y2="170" />
+      <line class="emblem-axis" x1="324" y1="170" x2="360" y2="170" />
+      <line class="emblem-axis" x1="210" y1="22" x2="210" y2="56" />
+      <line class="emblem-axis" x1="210" y1="284" x2="210" y2="318" />
 
-        {/* Cipher Core (AES / Feistel / RSA) */}
-        <rect class="bp-frame-accent" x="156" y="34" width="144" height="70" rx="4" />
-        <text class="bp-accent-label" x="228" y="56" text-anchor="middle">E(K, M) / S-Box</text>
-        <text class="bp-sublabel" x="228" y="74" text-anchor="middle">DES · AES · RSA · PKI</text>
-        <line class="bp-wire-dashed" x1="172" y1="86" x2="284" y2="86" />
-        <text class="bp-sublabel" x="228" y="97" text-anchor="middle">key_schedule ⊕ round_fn</text>
+      {/* Connecting triangle for the 3 course pillars */}
+      <polygon class="emblem-triad" points="210,76 291,217 129,217" />
 
-        {/* Wire 2 -> Ciphertext / Signature */}
-        <line class="bp-wire-accent" x1="300" y1="69" x2="340" y2="69" />
-        <circle class="bp-dot bp-pulse-delay" cx="320" cy="69" r="3" />
+      {/* Center shield & keyhole */}
+      <path
+        class="emblem-shield"
+        d="M210 128l34 14.5v25.5c0 19.8-13.9 33.8-34 40.5-20.1-6.7-34-20.7-34-40.5v-25.5L210 128Z"
+      />
+      <circle class="emblem-core-dot" cx="210" cy="162" r="6" />
+      <line class="emblem-core-stem" x1="210" y1="168" x2="210" y2="184" />
 
-        {/* Verified Channel Output */}
-        <rect class="bp-frame-verified" x="340" y="40" width="100" height="58" rx="4" />
-        <text class="bp-verified-label" x="352" y="62">Cipher / Sig</text>
-        <text class="bp-sublabel" x="352" y="80">C, σ(H(M))</text>
+      {/* 3 pillar nodes on orbit (minimal single-word anchors) */}
+      <g class="emblem-node-group">
+        <circle class="emblem-node" cx="210" cy="76" r="10" />
+        <circle class="emblem-node-dot bp-pulse" cx="210" cy="76" r="3.5" />
+        <text class="emblem-label" x="210" y="54" text-anchor="middle">CRYPTO</text>
+      </g>
 
-        {/* Vertical Bridge to Hash / Ledger Layer */}
-        <path class="bp-wire-dashed" d="M228 104 V142" />
-        <circle class="bp-node" cx="228" cy="142" r="5" />
-        <text class="bp-sublabel" x="240" y="145">SHA-256 / Merkle Commitment</text>
+      <g class="emblem-node-group">
+        <circle class="emblem-node" cx="129" cy="217" r="10" />
+        <circle class="emblem-node-dot-alt bp-pulse-delay" cx="129" cy="217" r="3.5" />
+        <text class="emblem-label" x="104" y="244" text-anchor="middle">NETWORK</text>
+      </g>
 
-        {/* Divider */}
-        <line class="bp-wire-dashed" x1="20" y1="164" x2="440" y2="164" />
+      <g class="emblem-node-group">
+        <circle class="emblem-node" cx="291" cy="217" r="10" />
+        <circle class="emblem-node-dot bp-pulse" cx="291" cy="217" r="3.5" />
+        <text class="emblem-label" x="316" y="244" text-anchor="middle">CONSENSUS</text>
+      </g>
 
-        {/* Layer 2: Hash Chain & Byzantine Consensus */}
-        <text class="bp-sublabel" x="20" y="186">02 / DISTRIBUTED LEDGER &amp; CONSENSUS</text>
-
-        {/* Block N-1 */}
-        <rect class="bp-frame" x="20" y="202" width="114" height="76" rx="4" />
-        <text class="bp-label" x="32" y="222">Block N-1</text>
-        <text class="bp-sublabel" x="32" y="240">prev: 0x4a9f…</text>
-        <text class="bp-sublabel" x="32" y="256">root: 0x8c1e…</text>
-        <text class="bp-sublabel" x="32" y="270">nonce: 29481</text>
-
-        {/* Hash Link N-1 -> N */}
-        <line class="bp-wire-accent" x1="134" y1="240" x2="170" y2="240" />
-        <polygon class="bp-dot" points="164,236 171,240 164,244" />
-
-        {/* Block N */}
-        <rect class="bp-frame-accent" x="172" y="202" width="118" height="76" rx="4" />
-        <text class="bp-accent-label" x="184" y="222">Block N</text>
-        <text class="bp-sublabel" x="184" y="240">prev: H(Bₙ₋₁)</text>
-        <text class="bp-sublabel" x="184" y="256">tx_root: Merkle</text>
-        <text class="bp-sublabel" x="184" y="270">state: finalized</text>
-
-        {/* Consensus Link -> PBFT Quorum */}
-        <line class="bp-wire-accent" x1="290" y1="240" x2="326" y2="240" />
-        <polygon class="bp-dot" points="320,236 327,240 320,244" />
-
-        {/* Consensus Quorum */}
-        <rect class="bp-frame-verified" x="328" y="202" width="112" height="76" rx="4" />
-        <text class="bp-verified-label" x="340" y="222">Consensus</text>
-        <text class="bp-sublabel" x="340" y="240">n ≥ 3f + 1</text>
-        <text class="bp-sublabel" x="340" y="256">PoW · PoS · PBFT</text>
-        <circle class="bp-dot-verified bp-pulse" cx="422" cy="266" r="3.5" />
-
-        {/* Bottom Reference Coordinates */}
-        <text class="bp-sublabel" x="20" y="304">CIA: Confidentiality · Integrity · Availability</text>
-        <text class="bp-sublabel" x="440" y="304" text-anchor="end">rev 2026.2</text>
-      </svg>
-    </div>
-    <figcaption class="blueprint-footer">
-      <div class="blueprint-metric">
-        <span>Syllabus</span>
-        <strong>20 Lectures</strong>
-      </div>
-      <div class="blueprint-metric">
-        <span>Focus</span>
-        <strong>Crypto &amp; DLT</strong>
-      </div>
-      <div class="blueprint-metric">
-        <span>Program</span>
-        <strong>Glasgow, UESTC</strong>
-      </div>
-    </figcaption>
+      {/* Minor outer orbital marker */}
+      <circle class="emblem-marker" cx="304" cy="78" r="3.5" />
+      <circle class="emblem-marker" cx="116" cy="262" r="3.5" />
+    </svg>
   </figure>
 )}
