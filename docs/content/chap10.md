@@ -20,7 +20,23 @@ sidebar:
 
 按“节点身份是否需要事先获批”和“账本数据谁能读取”两个正交维度，DLT 分为四类组合：
 
-![分布式账本技术分类树](./chap10.assets/dlt-classification.png)
+```mermaid
+flowchart TD
+    ROOT["DLT 分类 (Classification of DLT)"]
+    ID["按节点身份准入 (Identity of Nodes)"]
+    RD["按账本读取权限 (Reading Data)"]
+    PM["许可型 (Permissioned)"]
+    PL["非许可型 (Permissionless)"]
+    PUB["公有 (Public)"]
+    PRI["私有 (Private)"]
+
+    ROOT --> ID
+    ROOT --> RD
+    ID --> PM
+    ID --> PL
+    RD --> PUB
+    RD --> PRI
+```
 
 - **非许可型 (Permissionless)** vs **许可型 (Permissioned)**：前者节点身份无需事先登记、可随时自由加入或退出；后者节点身份必须已知并经过准入审批。
 - **公有 (Public)** vs **私有 (Private)**：前者任何人都能读取账本上的全部记录；后者仅限获批节点读取账本数据。
@@ -49,7 +65,10 @@ DLT 底层可以用多种数据结构组织记录，最常见的包括线性区�
 
 ### 三个基本构件：区块、链与交易
 
-![区块链多区块串联结构](./chap10.assets/blockchain-chain.png)
+```mermaid
+flowchart LR
+    B1["Block 1<br/>Transactions"] --- B2["Block 2<br/>Transactions"] --- B3["Block 3<br/>Transactions"] --- B4["Block 4<br/>Transactions"]
+```
 
 一套完整的区块链由三个基础构件拼成：
 

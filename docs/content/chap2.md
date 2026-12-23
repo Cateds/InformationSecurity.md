@@ -17,9 +17,18 @@ sidebar:
 - **密文 (Ciphertext)** $Y = E(K, X)$：搅乱后的输出。对同一条明文，两个不同密钥会产生两条不同的密文。
 - **解密算法 (Decryption Algorithm)** $D$：加密算法的逆过程，输入密文与同一个密钥，还原出明文 $X = D(K, Y)$。
 
-![对称加密基本模型](./chap2.assets/symmetric-cipher-model.png)
+```mermaid
+flowchart LR
+    SRC["Message source"] -->|"X"| ENC["Encryption algorithm<br/>Y = E(K, X)"]
+    ENC -->|"Y"| CH["Insecure channel"]
+    CH -->|"Y"| DEC["Decryption algorithm<br/>X = D(K, Y)"]
+    DEC -->|"X"| DST["Destination"]
+    KEY["Secure channel for key K"] -->|"K"| ENC
+    KEY -->|"K"| DEC
+    CH -.->|"截获密文 Y"| ANA["Cryptanalyst"]
+```
 
-图里最尴尬的地方在于底部那条黄色的 _密钥安全信道_：通信双方必须先通过一条已经安全的通道把密钥 $K$ 传过去，才能在不安全信道上发密文。如果手里本来就有这么一条安全信道，直接拿来发消息不就完了？这就是密码学里著名的 **密钥分发问题 (Key Distribution Problem)**，古典密码和纯对称加密自己解决不了它，要等到后面的公钥密码学才会正面处理。
+图里最尴尬的地方在于那条 _密钥安全信道_：通信双方必须先通过一条已经安全的通道把密钥 $K$ 传过去，才能在不安全信道上发密文。如果手里本来就有这么一条安全信道，直接拿来发消息不就完了？这就是密码学里著名的 **密钥分发问题 (Key Distribution Problem)**，古典密码和纯对称加密自己解决不了它，要等到后面的公钥密码学才会正面处理。
 
 对窃听信道的 **密码分析者 (Cryptanalyst)** 来说，他既可以试着恢复单条明文 $X$，但更想要的是密钥 $K$——一旦拿到密钥，用这把密钥加密过的所有历史和未来消息都会一起沦陷。
 

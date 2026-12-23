@@ -38,7 +38,16 @@ AES 的全部操作都作用在一个 $4 \times 4$ 的字节矩阵上，称为 *
 
 ### AES-128 的整体结构
 
-![AES-128 加密总体结构](./chap4.assets/aes-overall-structure.png)
+```mermaid
+flowchart TD
+    P["Plaintext (128 bits)"]
+    R0["Initial AddRoundKey (w0–w3)"]
+    R1["Rounds 1 to 9: SubBytes → ShiftRows → MixColumns → AddRoundKey"]
+    R10["Round 10: SubBytes → ShiftRows → AddRoundKey (no MixColumns)"]
+    C["Ciphertext (128 bits)"]
+
+    P --> R0 --> R1 --> R10 --> C
+```
 
 整条加密流水线有三处关键结构：
 

@@ -14,7 +14,32 @@ sidebar:
 - _打包与共识_：`7.` 矿工节点从池中抓取多笔交易组装候选区块 $\to$ `8.` 矿工执行挖矿/共识计算 $\to$ `9.` 全网对该候选区块执行合法性校验；
 - _上链与确认_：`10.` 获胜矿工将新区块追加到链尾 $\to$ `11.` 新区块信息向全网广播 $\to$ `12.` 各节点校验后写入各自本地账本副本（**区块确认 (Block Confirmation)**） $\to$ `13.` 区块正式成为全局账本的一部分（**区块发布 (Block Published)**）。
 
-![区块链通用工作序列与创世区块链接](./chap12.assets/genesis-chain.png)
+```mermaid
+flowchart LR
+    subgraph B1["Block #1 (Genesis Block)"]
+        direction TB
+        P1["Prev. Hash: 0000000000"]
+        H1["Hash: 0abe0237df"]
+        D1["Data / Transactions"]
+        P1 ~~~ H1 ~~~ D1
+    end
+    subgraph B2["Block #2"]
+        direction TB
+        P2["Prev. Hash: 0abe0237df"]
+        H2["Hash: 8db4e8930a"]
+        D2["Data / Transactions"]
+        P2 ~~~ H2 ~~~ D2
+    end
+    subgraph B3["Block #3"]
+        direction TB
+        P3["Prev. Hash: 8db4e8930a"]
+        H3["Hash: 3f9a7c12e4"]
+        D3["Data / Transactions"]
+        P3 ~~~ H3 ~~~ D3
+    end
+    H1 --> P2
+    H2 --> P3
+```
 
 整条链的起点叫做 **创世区块 (Genesis Block)**——它是链上高度为 `0` 的第一个区块，没有父块（`Previous Hash` 全为 `0`）。
 

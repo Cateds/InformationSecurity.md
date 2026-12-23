@@ -28,7 +28,24 @@ Paxos 工作在 **故障停止模型 (Fail-Stop / Crash-Recovery Model)** 下：
 
 Paxos 由 **准备阶段 (Prepare Phase)** 与 **接受阶段 (Accept Phase)** 组成（示意图中常把“通知学习者”单独画成第三段 Learn 便于理解，但逻辑上属于 Phase 2 的一部分）：
 
-![Paxos 两阶段消息交互时序图](./chap14.assets/paxos-phases.png)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Proposer
+    participant A as Acceptors (2f+1 Majority)
+    participant L as Learners
+
+    C->>P: Client request
+    Note over P,A: Phase 1: Prepare
+    P->>A: prepare(n)
+    A-->>P: promise(n, [历史最高已接受提案])
+    Note over P: 等待多数派 (2f+1) Promise
+    Note over P,L: Phase 2: Accept & Learn
+    P->>A: accept(n, v)
+    A-->>P: accepted(n, v)
+    Note over P: 等待多数派 (2f+1) Accepted
+    A->>L: learn(n, v) (通知决议)
+```
 
 1. **Phase 1：准备阶段 (Prepare / Promise)**
    - Proposer 收到客户端请求后，挑选一个 _全局唯一且单调递增_ 的提案编号 $n$（例如纳秒时间戳拼接节点 ID），向多数（或全部）Acceptor 发送 `prepare(n)`。注意此时 _还不携带具体值 $v$_；若超时未收齐多数回复，Proposer 会换一个更大的 $n$ 重试。
@@ -57,7 +74,16 @@ Paxos 理论优美却出了名地难懂难写，**Raft (Replicated And Fault Tol
 
 与 Paxos 一样，Raft 工作在 _无拜占庭故障、网络不可靠、异步通信与处理_ 的环境中。集群中的每个节点任意时刻必然处于三种互斥状态之一：
 
-![Raft 节点三态转换图](./chap14.assets/raft-states.png)
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Follower: 节点启动
+    Follower --> Candidate: 心跳超时，发起新一轮选举
+    Candidate --> Candidate: 选举超时，递增任期并自投票重选
+    Candidate --> Leader: 获多数派选票
+    Candidate --> Follower: 发现当前 Leader 或更高任期
+    Leader --> Follower: 发现更高任期的 Leader，主动退位
+```
 
 - **领导者 (Leader)**：唯一接收客户端写请求、管理日志复制并周期性向跟随者发心跳的节点。
 - **跟随者 (Follower)**：完全被动，只响应来自 Leader 或 Candidate 的 RPC，从不主动发起通信。
@@ -65,7 +91,20 @@ Paxos 理论优美却出了名地难懂难写，**Raft (Replicated And Fault Tol
 
 ### 阶段一：领导者选举 (Leader Election)
 
-![Raft 领导者选举流程](./chap14.assets/raft-leader-election.png)
+```mermaid
+flowchart TD
+    S1["切换为 Candidate 状态"]
+    S2["递增当前任期号 (Term + 1)<br/>并给自己投一票"]
+    S3["向其他节点广播 RequestVote RPC 拉票"]
+    D{"是否获得多数派选票？"}
+    L["晋升为 Leader<br/>周期性广播心跳"]
+    F["退回 Follower 状态"]
+
+    S1 --> S2 --> S3 --> D
+    D -->|"Yes"| L
+    D -->|"Timeout (平票/超时)"| S2
+    D -->|"收到合法 Leader 心跳"| F
+```
 
 1. 所有节点启动时均为 Follower；只要持续收到来自 Leader 或 Candidate 的合法 RPC（如心跳 `AppendEntries`），就保持 Follower 状态。
 2. 若某台 Follower 在一段时间内没收到 Leader 心跳，触发 _选举超时（Election Timeout）_，判定 Leader 失联：它立刻把本地 **任期号 (Term)** 加 `1`、切为 Candidate、先给自己投一票，并向全网并行发送 `RequestVote` RPC 拉票。

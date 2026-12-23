@@ -13,7 +13,13 @@ sidebar:
 
 - **流密码 (Stream Cipher)**：逐比特或逐字节地连续加密数据流。核心骨架与维尔南密码一致：用共享密钥驱动伪随机字节生成器产出一串密钥流，再与明文逐位异或（$c_i = p_i \oplus k_i$，解密同样是异或）。
 
-![流密码基本结构](./chap3.assets/stream-cipher-diagram.png)
+```mermaid
+flowchart LR
+    K["Key K"] --> PRG["Pseudorandom byte<br/>generator"]
+    PRG -->|"keystream kᵢ"| XOR(("⊕"))
+    P["Plaintext pᵢ"] --> XOR
+    XOR --> C["Ciphertext cᵢ"]
+```
 
 流密码的实用设计要求很明确：密钥流周期必须足够长、统计上不可与真随机区分、密钥长度至少 `128 bit` 以抵御暴力破解，且收发双方只共享密钥、各自独立生成密钥流。
 

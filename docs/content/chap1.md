@@ -19,7 +19,18 @@ sidebar:
 
 > “唯一绝对安全的系统，是一台断了电、浇进混凝土块、封在铅皮房间里并派武装警卫看守的机器——即便如此我仍然持怀疑态度。” —— Gene Spafford
 
-![安全、可用性与成本三角权衡](./chap1.assets/security-triangle.png)
+<div style="margin:1.65rem 0;padding:1.25rem;border:1px solid var(--line, #d4dce1);border-radius:var(--radius-md, 6px);background:linear-gradient(var(--grid-line, rgba(76,109,137,0.045)) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--grid-line, rgba(76,109,137,0.045)) 1px, transparent 1px) 0 0 / 24px 24px, var(--paper-raised, #fafbfb);box-shadow:var(--shadow-sm, 0 1px 2px rgba(15,27,45,0.05));break-inside:avoid;">
+<svg viewBox="0 0 380 306" role="img" aria-label="安全、可用性与成本三角权衡" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto;font-family:var(--font-ui, system-ui, sans-serif);">
+  <polygon points="190,54 68,254 312,254" fill="var(--accent-soft, rgba(76,109,137,0.08))" stroke="var(--accent, #4c6d89)" stroke-width="2.2" stroke-linejoin="round" />
+  <circle cx="190" cy="54" r="4.5" fill="var(--accent, #4c6d89)" />
+  <circle cx="68" cy="254" r="4.5" fill="var(--accent, #4c6d89)" />
+  <circle cx="312" cy="254" r="4.5" fill="var(--accent, #4c6d89)" />
+  <text x="190" y="34" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--ink, #24303c)">SECURITY</text>
+  <text x="68" y="284" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--ink, #24303c)">USABILITY</text>
+  <text x="312" y="284" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--ink, #24303c)">COST</text>
+  <text x="190" y="192" text-anchor="middle" font-size="19" font-weight="700" fill="var(--danger-line, #9e6565)">Choose two.</text>
+</svg>
+</div>
 
 安全不是“有或无”的布尔属性，而是在不确定性下做的 _采购决策_，遵循三条现实规律：
 
@@ -96,7 +107,25 @@ $$
 
 ### CIA 三元组
 
-![CIA 三元组](./chap1.assets/cia-triad.png)
+<div style="margin:1.65rem 0;padding:1.25rem;border:1px solid var(--line, #d4dce1);border-radius:var(--radius-md, 6px);background:linear-gradient(var(--grid-line, rgba(76,109,137,0.045)) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--grid-line, rgba(76,109,137,0.045)) 1px, transparent 1px) 0 0 / 24px 24px, var(--paper-raised, #fafbfb);box-shadow:var(--shadow-sm, 0 1px 2px rgba(15,27,45,0.05));break-inside:avoid;">
+<svg viewBox="0 0 380 330" role="img" aria-label="CIA 三元组" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto;font-family:var(--font-ui, system-ui, sans-serif);">
+  <polygon points="190,92 84,264 296,264" fill="var(--accent-soft, rgba(76,109,137,0.08))" stroke="var(--accent, #4c6d89)" stroke-width="2.2" stroke-linejoin="round" />
+  <circle cx="190" cy="92" r="32" fill="var(--accent, #4c6d89)" stroke="var(--paper-raised, #fafbfb)" stroke-width="3" />
+  <circle cx="84" cy="264" r="32" fill="var(--accent, #4c6d89)" stroke="var(--paper-raised, #fafbfb)" stroke-width="3" />
+  <circle cx="296" cy="264" r="32" fill="var(--accent, #4c6d89)" stroke="var(--paper-raised, #fafbfb)" stroke-width="3" />
+  <text x="190" y="92" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="var(--accent-contrast, #fafbfb)">C</text>
+  <text x="84" y="264" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="var(--accent-contrast, #fafbfb)">I</text>
+  <text x="296" y="264" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="var(--accent-contrast, #fafbfb)">A</text>
+  <text x="190" y="36" text-anchor="middle" font-size="14" font-weight="650" fill="var(--ink, #24303c)">Confidentiality</text>
+  <text x="84" y="316" text-anchor="middle" font-size="14" font-weight="650" fill="var(--ink, #24303c)">Integrity</text>
+  <text x="296" y="316" text-anchor="middle" font-size="14" font-weight="650" fill="var(--ink, #24303c)">Availability</text>
+  <text x="190" y="191" text-anchor="middle" font-size="14" font-style="italic" fill="var(--muted, #6c7a88)">
+    <tspan x="190" dy="0">Data</tspan>
+    <tspan x="190" dy="18">&amp;</tspan>
+    <tspan x="190" dy="18">services</tspan>
+  </text>
+</svg>
+</div>
 
 按 FIPS 199 的表述，每项核心目标都可以同时从“保护目标”和“丧失后果”两个角度定义，后者往往更利于事故定性：
 
@@ -154,7 +183,20 @@ $$
 
 按攻击者是否篡改通信内容，攻击分为 **被动攻击 (Passive Attack)** 与 **主动攻击 (Active Attack)**：
 
-![被动攻击与主动攻击对比](./chap1.assets/passive-vs-active.png)
+```mermaid
+flowchart LR
+    subgraph Passive["(a) 被动攻击 (Passive)"]
+        direction LR
+        PA(("Alice (A)")) --> PC["信道"] --> PB(("Bob (B)"))
+        PC -.->|"窃听 (Listen)"| PD(("Darth (D)"))
+    end
+    subgraph Active["(b) 主动攻击 (Active)"]
+        direction LR
+        AA(("Alice (A)")) --> AD(("Darth (D)")) -->|"篡改 / 伪造 / 阻断"| AB(("Bob (B)"))
+    end
+```
+
+被动攻击中 Darth 仅在旁路窃听，消息本身既无改动也无缺失，因而难以察觉；主动攻击中 Darth 直接介入传输路径，接收方收到的已不再是原始消息。
 
 | 维度 | 被动攻击 | 主动攻击 |
 | :--- | :--- | :--- |
@@ -194,7 +236,18 @@ X.800 具名划分了六类典型攻击：
 
 **攻击树 (Attack Tree)** 则用层级树状图把攻击者的路径摊在桌面上：根节点是最担心的安全事件，中间节点是子目标，叶子节点是可落地的具体手段。
 
-![攻击树结构示例](./chap1.assets/attack-tree-example.png)
+```mermaid
+flowchart TD
+    G["GOAL: read the file"]
+    G --> A["Get the account"]
+    G --> B["Get the disk + the key"]
+    A --> OR(["OR"])
+    OR --> A1["Phish it"]
+    OR --> A2["Reuse a breached one"]
+    B --> AND(["AND"])
+    AND --> B1["Steal the laptop"]
+    AND --> B2["Obtain the passphrase"]
+```
 
 - `OR` 节点：满足任意一个子目标即可达成。大多数节点都是 `OR`，这也是为什么攻击者的路子总比防御者想的多。
 - `AND` 节点：所有子目标必须同时满足。`AND` 节点是防御者的主场——_只要掐断其中任意一条分支，整条路径就废了_。
@@ -263,7 +316,18 @@ X.800 具名划分了六类典型攻击：
 
 整门课前半部分（古典密码、DES、AES、公钥密码、证书与安全协议）都可以严丝合缝地嵌进下面这张经典网络安全模型里：
 
-![网络安全通用模型](./chap1.assets/network-security-model.png)
+```mermaid
+flowchart LR
+    S["Sender"] -->|"message"| T1["Security-related<br/>transformation"]
+    K1["Secret information"] --> T1
+    T1 -->|"secure message"| CH["Information channel"]
+    O["Opponent"] -.->|"威胁 / 攻击"| CH
+    CH -->|"secure message"| T2["Security-related<br/>transformation"]
+    K2["Secret information"] --> T2
+    T2 -->|"message"| R["Recipient"]
+    TTP["Trusted third party<br/>(arbiter / key distributor)"] -.-> T1
+    TTP -.-> T2
+```
 
 模型包含两个核心部件——对消息做安全变换的 _算法_，以及双方共享（但对手未知）的 _秘密信息_；而在需要仲裁纠纷或分发密钥时，往往还需要引入 **可信第三方 (Trusted Third Party, TTP)**（例如后续的证书颁发机构 CA）。
 
