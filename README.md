@@ -19,5 +19,5 @@
 本仓库对内容与代码分开授权：
 
 - **课程笔记与原创内容（`docs/`）**：除非另有说明，采用 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 授权（详见 [LICENSE](./LICENSE)）。
-- **站点代码与脚本（`src/`、`scripts/`、配置文件等）**：采用 [MIT License](./LICENSE-CODE) 授权。
+- **站点代码与脚本（`src/`、`scripts/`、配置文件等）**：采用 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE-CODE) 授权。
 - **第三方材料与依赖**：课程课件配图、往年试卷原题、npm 依赖项及生成的站点文件不包含在上述授权范围内，仍遵循其各自许可证。
