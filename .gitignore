@@ -2,8 +2,9 @@
 node_modules
 
 # prev docs, temporarily ignored
-docs/*
-!docs/index.md
+docs/part.2
+
+slides/
 
 # output
 out
