@@ -1233,21 +1233,6 @@ pre:hover .copy-code,
     var(--paper-raised);
 }
 
-.diagram-lightbox-stage .lightbox-mermaid .node :where(rect, circle, ellipse, polygon, path) {
-  fill: var(--paper-muted) !important;
-  stroke: var(--accent) !important;
-}
-
-.diagram-lightbox-stage .lightbox-mermaid :where(text, .label, .nodeLabel) {
-  fill: var(--ink) !important;
-  color: var(--ink) !important;
-  font-family: var(--font-ui) !important;
-}
-
-.diagram-lightbox-stage .lightbox-mermaid :where(.flowchart-link, .edge-thickness-normal) {
-  stroke: var(--line-strong) !important;
-}
-
 .mermaid-diagram svg {
   display: block;
   max-width: 100%;
@@ -1255,19 +1240,86 @@ pre:hover .copy-code,
   margin: auto;
 }
 
-.mermaid-diagram .node :where(rect, circle, ellipse, polygon, path) {
-  fill: var(--paper-muted) !important;
-  stroke: var(--accent) !important;
-}
-
-.mermaid-diagram :where(text, .label, .nodeLabel) {
+/* Shared theme-safe overrides for all Mermaid diagram types (inline + lightbox) */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(text, tspan, .label, .nodeLabel, .cluster-label text, .cluster-label span, .cluster text, .cluster span, .messageText, .labelText, .loopText, .sectionTitle, .noteText) {
   fill: var(--ink) !important;
   color: var(--ink) !important;
   font-family: var(--font-ui) !important;
 }
 
-.mermaid-diagram :where(.flowchart-link, .edge-thickness-normal) {
+/* Flowchart & state nodes */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .node :where(rect, circle, ellipse, polygon, path),
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .statediagram-state :where(rect, path, polygon) {
+  fill: var(--paper-muted) !important;
+  stroke: var(--accent) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .node .state-start,
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .state-start {
+  fill: var(--accent) !important;
+  stroke: var(--accent) !important;
+}
+
+/* Subgraph / cluster frames */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(.cluster rect, .cluster polygon, .statediagram-cluster rect, .statediagram-cluster-alt rect) {
+  fill: var(--paper) !important;
   stroke: var(--line-strong) !important;
+}
+
+/* Edge labels and backgrounds */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(.edgeLabel, .edgeLabel p, .edgeLabel span, .edgeLabel .labelBkg, .labelBkg) {
+  background-color: var(--paper-raised) !important;
+  color: var(--text) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .edgeLabel rect {
+  fill: var(--paper-raised) !important;
+  opacity: 0.92 !important;
+}
+
+/* Edges, transitions, and arrowheads */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(.flowchart-link, .edgePath .path, .edge-thickness-normal, .edge-thickness-thick, .transition, .actor-line, .messageLine0, .messageLine1, .loopLine) {
+  stroke: var(--line-strong) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(.marker, .arrowheadPath, [id$="-arrowhead"] path, [id$="-crosshead"] path, [id$="-filled-head"] path, .root .anchor path) {
+  fill: var(--line-strong) !important;
+  stroke: var(--line-strong) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .marker.cross {
+  fill: none !important;
+  stroke: var(--line-strong) !important;
+}
+
+/* Sequence diagrams: actors, boxes, notes, activations */
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(rect.actor, .actor, .labelBox) {
+  fill: var(--paper-muted) !important;
+  stroke: var(--accent) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(text.actor, text.actor > tspan) {
+  fill: var(--ink) !important;
+  stroke: none !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(rect.note, .note, .state-note) {
+  fill: var(--note-bg) !important;
+  stroke: var(--note-line) !important;
+  filter: none !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) :where(.activation0, .activation1, .activation2) {
+  fill: var(--accent-soft) !important;
+  stroke: var(--accent-border) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) [id$="-sequencenumber"] {
+  fill: var(--ink) !important;
+}
+
+:where(.mermaid-diagram, .diagram-lightbox-stage .lightbox-mermaid) .sequenceNumber {
+  fill: var(--paper-raised) !important;
 }
 
 /* ==========================================================================
