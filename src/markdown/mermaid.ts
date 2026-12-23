@@ -11,7 +11,7 @@ const rendererPromise = import("mermaid-isomorphic").then(({ createMermaidRender
   ),
 );
 
-async function renderMermaid(source: string): Promise<string> {
+export async function renderMermaid(source: string): Promise<string> {
   const task = renderQueue.then(async () => {
     const renderer = await rendererPromise;
     const [result] = await renderer([source], {

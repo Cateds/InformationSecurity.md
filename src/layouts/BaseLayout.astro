@@ -5,6 +5,7 @@ import "@fontsource/libertinus-serif/latin-400.css";
 import "@fontsource/libertinus-serif/latin-600.css";
 import "../styles/global.css";
 import siteConfig from "../../site.config";
+import { withBase } from "../config";
 
 interface Props {
   title?: string | undefined;
@@ -25,6 +26,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f7f4" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={siteConfig.title}
+      href={withBase("/rss.xml", import.meta.env.BASE_URL)}
+    />
     {canonical && <link rel="canonical" href={canonical} />}
     <title>{pageTitle}</title>
     <script is:inline>

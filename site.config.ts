@@ -5,6 +5,7 @@ export default defineSiteConfig({
   description:
     "Lecture notes for Information Security, 2026-2027 Autumn, Glasgow College, UESTC.",
   lang: "zh-CN",
+  origin: "https://cateds.github.io",
   repository: {
     owner: "Cateds",
     name: "InformationSecurity.md",

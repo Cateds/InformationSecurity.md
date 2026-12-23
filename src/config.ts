@@ -27,6 +27,7 @@ export interface SiteConfig {
   title: string;
   description: string;
   lang: string;
+  origin?: string;
   repository?: SiteRepository;
   sidebar: SidebarEntry[];
   headerLinks?: SiteAction[];
@@ -49,6 +50,12 @@ export function resolveBase(config: SiteConfig, env: NodeJS.ProcessEnv = process
     );
   }
 
+  return repository.name.endsWith(".github.io") ? "/" : normalizeBase(repository.name);
+}
+
+export function productionBase(config: SiteConfig): string {
+  const repository = config.repository;
+  if (!repository) return "/";
   return repository.name.endsWith(".github.io") ? "/" : normalizeBase(repository.name);
 }
 

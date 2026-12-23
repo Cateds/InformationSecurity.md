@@ -8,6 +8,8 @@ docs/*
 # output
 out
 dist
+public/math/
+public/diagrams/
 *.tgz
 
 # code coverage
