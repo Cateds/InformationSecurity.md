@@ -157,8 +157,8 @@ summary {
   height: var(--header-height);
   border-bottom: 1px solid var(--line);
   background: var(--glass);
-  backdrop-filter: blur(18px) saturate(1.15);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
 }
 
 .header-inner {
@@ -1141,6 +1141,7 @@ pre:hover .copy-code,
 
 .diagram-lightbox::backdrop {
   background: rgb(10 15 24 / 0.62);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
@@ -1666,11 +1667,13 @@ pre:hover .copy-code,
   padding: 0;
   color: var(--text);
   box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
 
 .search-dialog::backdrop {
   background: rgb(10 15 24 / 0.52);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -1799,8 +1802,8 @@ pre:hover .copy-code,
     margin: 0;
     border-bottom: 1px solid var(--line);
     background: var(--glass);
-    backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
   }
 
   .mobile-toc summary {
@@ -1870,8 +1873,8 @@ pre:hover .copy-code,
     padding: 0.6rem 0.75rem 0.85rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     box-shadow: var(--shadow-md);
   }
 
@@ -2009,8 +2012,8 @@ pre:hover .copy-code,
     pointer-events: none;
     transform: translateY(-0.35rem);
     visibility: hidden;
-    backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
   }
 
