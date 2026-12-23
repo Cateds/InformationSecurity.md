@@ -16,6 +16,8 @@
 
 ## 许可证
 
-除非另有说明，本项目 `docs/` 中的原创课程笔记与真题解析内容采用 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 授权。
+本仓库对内容与代码分开授权：
 
-仓库中的 Astro 站点代码、PDF 导出脚本、依赖项、生成的网站文件和第三方材料（包括课程课件配图与往年试卷原题）不包含在上述内容授权范围内，仍遵循其各自许可证。
+- **课程笔记与原创内容（`docs/`）**：除非另有说明，采用 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 授权（详见 [LICENSE](./LICENSE)）。
+- **站点代码与脚本（`src/`、`scripts/`、配置文件等）**：采用 [MIT License](./LICENSE-CODE) 授权。
+- **第三方材料与依赖**：课程课件配图、往年试卷原题、npm 依赖项及生成的站点文件不包含在上述授权范围内，仍遵循其各自许可证。
