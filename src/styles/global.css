@@ -635,7 +635,7 @@ html[data-mobile-menu-open] {
   display: block;
   width: max-content;
   max-width: 100%;
-  margin: 1.6rem 0;
+  margin: 1.6rem auto;
   border-collapse: collapse;
   border-radius: var(--radius-md);
   overflow-x: auto;
