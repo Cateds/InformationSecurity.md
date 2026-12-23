@@ -5,7 +5,7 @@ import { withBase } from "../config";
 const base = import.meta.env.BASE_URL;
 ---
 
-<header class="site-header">
+<header class="site-header" transition:persist="site-header">
   <div class="header-inner">
     <a class="site-title" href={withBase("/", base)} data-astro-prefetch>
       <span class="site-mark" aria-hidden="true"></span>

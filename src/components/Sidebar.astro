@@ -16,6 +16,7 @@ const { nodes, currentId, mobileOnly = false } = Astro.props;
   id="course-sidebar"
   data-sidebar
   aria-label="课程目录"
+  transition:persist="course-sidebar"
 >
   <nav class="sidebar-scroll">
     <p class="sidebar-kicker">Course notes</p>

@@ -93,10 +93,33 @@ const items = [
         const resizeObserver = new ResizeObserver(schedule);
         const content = document.querySelector(".document-content");
         if (content) resizeObserver.observe(content);
-        document.querySelectorAll<HTMLAnchorElement>(".mobile-toc a:not([data-toc-bound])").forEach((link) => {
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        links.forEach((link) => {
+          if (link.dataset.tocBound) return;
           link.dataset.tocBound = "true";
-          link.addEventListener("click", () => {
-            if (mobileDetails) mobileDetails.open = false;
+          link.addEventListener("click", (event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+              return;
+            }
+            const id = decodeURIComponent(link.hash.slice(1));
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            event.preventDefault();
+            if (mobileDetails && mobileDetails.contains(link)) {
+              mobileDetails.open = false;
+            }
+
+            const behavior: ScrollBehavior = reducedMotion.matches ? "auto" : "smooth";
+            if (target === firstHeading) {
+              scrollTo({ top: 0, behavior });
+            } else {
+              target.scrollIntoView({ behavior, block: "start" });
+            }
+
+            if (location.hash !== link.hash) {
+              history.pushState(null, "", link.hash);
+            }
           });
         });
         const closeOnOutsideClick = (event: MouseEvent) => {

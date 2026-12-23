@@ -82,7 +82,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 
         const savedScroll = Number(document.documentElement.dataset.restoreScroll);
         if (!Number.isFinite(savedScroll) || savedScroll <= 0) return;
-        const restore = () => scrollTo(0, savedScroll);
+        const restore = () => scrollTo({ left: 0, top: savedScroll, behavior: "instant" });
         restore();
         requestAnimationFrame(() => {
           restore();
@@ -253,6 +253,108 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
               animation = undefined;
             };
           });
+        });
+      }
+
+      type PendingSidebarState = {
+        isMobileOnly: boolean;
+        activeHref: string | null;
+        scrollTop: number | null;
+      };
+
+      const transitionWindow = window as Window & {
+        __courseTransitionHooksBound?: boolean;
+      };
+
+      if (!transitionWindow.__courseTransitionHooksBound) {
+        transitionWindow.__courseTransitionHooksBound = true;
+        let pendingSidebarState: PendingSidebarState | undefined;
+
+        document.addEventListener("astro:before-swap", (event) => {
+          const newDoc = (event as Event & { newDocument: Document }).newDocument;
+
+          // Keep the resolved theme (including OS preference) before root attributes swap.
+          const currentTheme = document.documentElement.dataset.theme;
+          if (currentTheme === "light" || currentTheme === "dark") {
+            newDoc.documentElement.dataset.theme = currentTheme;
+            const currentMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+            const nextMeta = newDoc.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+            if (currentMeta && nextMeta) nextMeta.content = currentMeta.content;
+          }
+
+          const currentSidebar = document.querySelector<HTMLElement>("[data-sidebar]");
+          const currentScrollContainer = currentSidebar?.querySelector<HTMLElement>(".sidebar-scroll");
+          const savedScrollTop =
+            currentSidebar && currentScrollContainer && !currentSidebar.classList.contains("mobile-only-sidebar")
+              ? currentScrollContainer.scrollTop
+              : null;
+
+          const nextSidebar = newDoc.querySelector<HTMLElement>("[data-sidebar]");
+          const nextActiveLink = nextSidebar?.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+          pendingSidebarState = nextSidebar
+            ? {
+                isMobileOnly: nextSidebar.classList.contains("mobile-only-sidebar"),
+                activeHref: nextActiveLink?.getAttribute("href") ?? null,
+                scrollTop: savedScrollTop,
+              }
+            : undefined;
+        });
+
+        document.addEventListener("astro:after-swap", () => {
+          const searchDialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
+          if (searchDialog?.open) searchDialog.close();
+
+          const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+          const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
+          menuButton?.setAttribute("aria-expanded", "false");
+          menuButton?.setAttribute("aria-label", "打开课程目录");
+          sidebar?.removeAttribute("data-open");
+          document.documentElement.removeAttribute("data-mobile-menu-open");
+
+          if (sidebar && pendingSidebarState) {
+            sidebar.classList.toggle("mobile-only-sidebar", pendingSidebarState.isMobileOnly);
+
+            let activeLink: HTMLAnchorElement | undefined;
+            sidebar.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+              const isCurrent =
+                pendingSidebarState?.activeHref !== null &&
+                link.getAttribute("href") === pendingSidebarState?.activeHref;
+              if (isCurrent) {
+                link.setAttribute("aria-current", "page");
+                activeLink = link;
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+
+            const scrollContainer = sidebar.querySelector<HTMLElement>(".sidebar-scroll");
+            if (scrollContainer && !pendingSidebarState.isMobileOnly && pendingSidebarState.scrollTop !== null) {
+              // Restore scrollTop in case DOM detachment during swap reset it.
+              scrollContainer.scrollTop = pendingSidebarState.scrollTop;
+            }
+
+            if (activeLink) {
+              let ancestor = activeLink.closest("details");
+              while (ancestor && sidebar.contains(ancestor)) {
+                ancestor.open = true;
+                ancestor = ancestor.parentElement?.closest("details") ?? null;
+              }
+
+              // Keep the user's sidebar scroll position when the active item is already visible.
+              if (scrollContainer && !pendingSidebarState.isMobileOnly) {
+                const containerRect = scrollContainer.getBoundingClientRect();
+                const linkRect = activeLink.getBoundingClientRect();
+                const padding = 24;
+                if (linkRect.top < containerRect.top + padding) {
+                  scrollContainer.scrollTop -= containerRect.top + padding - linkRect.top;
+                } else if (linkRect.bottom > containerRect.bottom - padding) {
+                  scrollContainer.scrollTop += linkRect.bottom - (containerRect.bottom - padding);
+                }
+              }
+            }
+          }
+
+          pendingSidebarState = undefined;
         });
       }
 
