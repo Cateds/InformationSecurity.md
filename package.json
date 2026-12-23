@@ -9,6 +9,7 @@
     "build": "astro build && pagefind --site dist",
     "build:pages": "ASTRO_DEPLOY_TARGET=github-pages astro build && pagefind --site dist",
     "build:subpath": "ASTRO_BASE=/__base-check__/ astro build && pagefind --site dist && bun run verify:subpath",
+    "export-pdf": "bun scripts/export-pdf.ts",
     "preview": "astro preview",
     "setup:browsers": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
     "check": "astro sync && tsc --noEmit --runExternalCode",

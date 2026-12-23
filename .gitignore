@@ -9,6 +9,7 @@ slides/
 # output
 out
 dist
+pdf-output/
 public/math/
 public/diagrams/
 *.tgz

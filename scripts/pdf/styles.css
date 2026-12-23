@@ -1,0 +1,517 @@
+/*
+ * InformationSecurity.md PDF 排版样式
+ * 延续站点 Monet Mist Blue Blueprint 配色与克制的技术规范风格，适配 A4 双栏打印。
+ */
+
+@page {
+  size: A4;
+}
+
+:root {
+  --pdf-paper: #ffffff;
+  --pdf-surface: #f3f5f6;
+  --pdf-surface-raised: #fafbfb;
+  --pdf-surface-muted: #e8ecef;
+  --pdf-ink: #24303c;
+  --pdf-text: #3a4754;
+  --pdf-muted: #6c7a88;
+  --pdf-line: #d4dce1;
+  --pdf-accent: #4c6d89;
+  --pdf-accent-soft: #ebf0f4;
+  --pdf-note-bg: #ebf0f4;
+  --pdf-note-line: #5b7994;
+  --pdf-tip-bg: #ebf2ef;
+  --pdf-tip-line: #567d72;
+  --pdf-warning-bg: #f5f1e7;
+  --pdf-warning-line: #9a8052;
+  --pdf-danger-bg: #f4ecec;
+  --pdf-danger-line: #9e6565;
+
+  --pdf-font-ui: "Inter Variable", "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --pdf-font-mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--pdf-paper);
+  color: var(--pdf-text);
+  font-family: var(--pdf-font-ui);
+  font-size: 8.6pt;
+  line-height: 1.66;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── 封面 ── */
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 25.8cm;
+  padding: 2cm 0.2cm 0.4cm;
+  break-after: page;
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: auto 0;
+}
+
+.cover-pill,
+.toc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6pt;
+  padding: 4pt 10pt;
+  border: 1px solid color-mix(in srgb, var(--pdf-accent) 28%, transparent);
+  border-radius: 4px;
+  background: var(--pdf-accent-soft);
+  color: var(--pdf-accent);
+  font: 600 7.6pt/1 var(--pdf-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cover-pill-dot {
+  width: 4.5pt;
+  height: 4.5pt;
+  border-radius: 50%;
+  background: var(--pdf-accent);
+}
+
+.cover-title {
+  margin: 0.85cm 0 0;
+  color: var(--pdf-ink);
+  font-size: 36pt;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.cover-zh {
+  margin: 0.3cm 0 0;
+  color: var(--pdf-accent);
+  font-size: 20pt;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cover-accent {
+  width: 2.2cm;
+  height: 2.5pt;
+  margin: 0.85cm 0 0.65cm;
+  border-radius: 2px;
+  background: var(--pdf-accent);
+}
+
+.cover-tagline {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 10pt;
+  line-height: 1.7;
+  color: var(--pdf-text);
+}
+
+.cover-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8pt;
+  margin-top: 0.85cm;
+}
+
+.cover-btn-primary,
+.cover-btn-tonal {
+  display: inline-flex;
+  align-items: center;
+  padding: 5.5pt 12pt;
+  border-radius: 4px;
+  font-size: 8.4pt;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cover-btn-primary {
+  background: var(--pdf-accent);
+  color: #ffffff;
+}
+
+.cover-btn-tonal {
+  border: 1px solid var(--pdf-line);
+  background: var(--pdf-surface-raised);
+  color: var(--pdf-ink);
+}
+
+.cover-footer {
+  padding-top: 0.55cm;
+  border-top: 1px solid var(--pdf-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3pt;
+}
+
+.cover-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6pt;
+  font: 500 8pt/1.5 var(--pdf-font-mono);
+  color: var(--pdf-muted);
+}
+
+.cover-meta-row strong {
+  color: var(--pdf-ink);
+}
+
+.cover-meta-license {
+  font-size: 7.6pt;
+  color: var(--pdf-muted);
+}
+
+.cover-meta-license a {
+  color: var(--pdf-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ── 目录 ── */
+
+.toc {
+  break-after: page;
+}
+
+.toc h2 {
+  margin: 0.25cm 0 0.45cm;
+  padding-bottom: 6pt;
+  border-bottom: 1px solid var(--pdf-line);
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pdf-ink);
+}
+
+.toc-group {
+  break-inside: avoid;
+  margin: 0 0 0.3cm;
+  padding: 0.26cm 0.45cm 0.22cm;
+  border: 1px solid var(--pdf-line);
+  border-radius: 6px;
+  background: var(--pdf-surface-raised);
+}
+
+.toc-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 7pt;
+  margin: 0 0 4pt;
+  color: var(--pdf-ink);
+  font-size: 10pt;
+  font-weight: 650;
+}
+
+.toc-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2pt 6pt;
+  border-radius: 3px;
+  background: var(--pdf-accent-soft);
+  color: var(--pdf-accent);
+  font: 600 7pt/1.1 var(--pdf-font-mono);
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li a {
+  display: flex;
+  align-items: baseline;
+  gap: 8pt;
+  padding: 2.1pt 2pt;
+  color: var(--pdf-ink);
+  text-decoration: none;
+  font-size: 8.1pt;
+}
+
+.toc-title {
+  flex-shrink: 1;
+}
+
+.toc-dots {
+  flex: 1;
+  min-width: 14pt;
+  border-bottom: 1px dotted #b8c3cc;
+}
+
+.toc-page {
+  flex-shrink: 0;
+  min-width: 16pt;
+  text-align: right;
+  font: 600 8pt/1 var(--pdf-font-mono);
+  color: var(--pdf-accent);
+}
+
+/* ── 文章页眉与双栏正文 ── */
+
+.article {
+  break-before: page;
+}
+
+.article:first-of-type {
+  break-before: auto;
+}
+
+.part-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5pt;
+  margin: 0 0 7pt;
+  padding: 2.5pt 8pt;
+  border: 1px solid color-mix(in srgb, var(--pdf-accent) 28%, transparent);
+  border-radius: 3px;
+  background: var(--pdf-accent-soft);
+  color: var(--pdf-accent);
+  font: 600 7pt/1 var(--pdf-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.part-label span {
+  width: 4pt;
+  height: 4pt;
+  border-radius: 50%;
+  background: var(--pdf-accent);
+}
+
+.a-title {
+  margin: 0 0 0.4cm;
+  padding-bottom: 7pt;
+  border-bottom: 1px solid var(--pdf-line);
+  color: var(--pdf-ink);
+  font-size: 18.5pt;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  break-after: avoid;
+}
+
+.document-content.a-content {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  column-count: 2;
+  column-fill: balance;
+  column-gap: 0.8cm;
+  column-rule: 1px solid var(--pdf-line);
+  font-size: 8.4pt;
+  line-height: 1.62;
+  orphans: 3;
+  widows: 3;
+  overflow-wrap: break-word;
+}
+
+.a-content > :first-child {
+  margin-top: 0;
+}
+
+.a-content .document-description {
+  margin: 0 0 0.8em;
+  padding-bottom: 0.55em;
+  font-size: 8.8pt;
+  column-span: none;
+}
+
+.a-content h2,
+.a-content h3,
+.a-content h4 {
+  text-wrap: initial;
+}
+
+.a-content h2 {
+  margin: 1.15em 0 0.45em;
+  padding: 0.45em 0 0.2em;
+  border-top: 1px solid var(--pdf-line);
+  font-size: 11.4pt;
+  line-height: 1.28;
+  break-after: avoid;
+}
+
+.a-content h3 {
+  margin: 0.85em 0 0.3em;
+  font-size: 9.6pt;
+  line-height: 1.32;
+  break-after: avoid;
+}
+
+.a-content h4 {
+  margin: 0.7em 0 0.2em;
+  font-size: 8.8pt;
+  break-after: avoid;
+}
+
+.a-content p,
+.a-content li {
+  line-height: 1.62;
+}
+
+.a-content p {
+  margin: 0.4em 0;
+}
+
+.a-content ul,
+.a-content ol {
+  margin: 0.35em 0;
+  padding-left: 1.25em;
+}
+
+.a-content li {
+  margin: 0.14em 0;
+}
+
+.a-content hr {
+  margin: 0.9em 0;
+}
+
+/* ── 图片、公式、Mermaid 与表格 ── */
+
+.a-content figure.pdf-image {
+  margin: 0.65em 0;
+  break-inside: avoid;
+}
+
+.a-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.45em auto;
+  border: 1px solid var(--pdf-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.a-content .math-display {
+  margin: 0.6em 0;
+  padding: 0.25em 0.35em;
+  overflow: visible;
+  break-inside: avoid;
+}
+
+.a-content .math-display svg,
+.a-content .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.a-content .mermaid-diagram {
+  margin: 0.65em 0;
+  padding: 0.55em;
+  border: 1px solid var(--pdf-line);
+  border-radius: 4px;
+  background: var(--pdf-surface-raised);
+  box-shadow: none;
+  break-inside: avoid;
+}
+
+.a-content table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.6em 0;
+  font-size: 6.9pt;
+  line-height: 1.4;
+  overflow: visible;
+  break-inside: auto;
+}
+
+.a-content th,
+.a-content td {
+  padding: 0.28em 0.36em;
+  overflow-wrap: break-word;
+}
+
+.a-content thead {
+  display: table-header-group;
+}
+
+.a-content tr {
+  break-inside: avoid;
+}
+
+/* ── 代码、引用、Callout 与折叠块 ── */
+
+.a-content pre {
+  margin: 0.55em 0;
+  padding: 0.55em 0.65em;
+  border: 1px solid var(--pdf-line);
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+  break-inside: avoid;
+}
+
+.a-content pre code {
+  font-size: 6.9pt;
+  line-height: 1.5;
+}
+
+.astro-code .line::before {
+  width: 1.6rem;
+  margin-right: 0.65rem;
+}
+
+.a-content :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.05em 0.25em;
+}
+
+.a-content blockquote {
+  margin: 0.55em 0;
+  padding: 0.45em 0.65em;
+  break-inside: avoid;
+}
+
+.a-content .callout {
+  margin: 0.6em 0;
+  padding: 0.5em 0.65em;
+  break-inside: avoid;
+}
+
+.a-content .callout::before {
+  font-size: 6.8pt;
+  margin-bottom: 0.2em;
+}
+
+.a-content details:not(.sidebar-tree details) {
+  margin: 0.55em 0;
+  padding: 0.45em 0.6em;
+  border: 1px solid var(--pdf-line);
+  border-radius: 4px;
+  background: var(--pdf-surface-raised);
+  break-inside: auto;
+}
+
+.a-content details > summary {
+  font-size: 8.2pt;
+  break-after: avoid;
+}
+
+.a-content details > summary::after {
+  display: none;
+}
+
+/* 隐藏网页端辅助元素 */
+.prev-next,
+.page-meta,
+.copy-code,
+.course-index {
+  display: none !important;
+}
