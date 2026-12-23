@@ -1061,6 +1061,7 @@ pre:hover .copy-code,
 }
 
 .mermaid-diagram {
+  position: relative;
   margin: 1.65rem 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -1071,6 +1072,180 @@ pre:hover .copy-code,
   padding: 1.15rem;
   overflow-x: auto;
   box-shadow: var(--shadow-sm);
+}
+
+.svg-diagram {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.diagram-expand {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--glass-strong);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.diagram-expand svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram-expand:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.mermaid-diagram:hover .diagram-expand,
+.svg-diagram:hover .diagram-expand,
+.diagram-expand:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .diagram-expand {
+    opacity: 0.85;
+  }
+}
+
+.diagram-lightbox {
+  width: min(92vw, 82rem);
+  height: min(88vh, 56rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.diagram-lightbox::backdrop {
+  background: rgb(10 15 24 / 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.diagram-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.diagram-lightbox-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.diagram-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-muted);
+}
+
+.diagram-lightbox-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagram-lightbox-controls {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+}
+
+.diagram-lightbox-controls button {
+  min-width: 2rem;
+  height: 1.85rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.diagram-lightbox-controls button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.diagram-lightbox-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.diagram-lightbox-zoom {
+  min-width: 2.9rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.diagram-lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.5rem;
+  overflow: auto;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper-raised);
+}
+
+.diagram-lightbox-stage .lightbox-mermaid .node :where(rect, circle, ellipse, polygon, path) {
+  fill: var(--paper-muted) !important;
+  stroke: var(--accent) !important;
+}
+
+.diagram-lightbox-stage .lightbox-mermaid :where(text, .label, .nodeLabel) {
+  fill: var(--ink) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+}
+
+.diagram-lightbox-stage .lightbox-mermaid :where(.flowchart-link, .edge-thickness-normal) {
+  stroke: var(--line-strong) !important;
 }
 
 .mermaid-diagram svg {
@@ -1331,166 +1506,98 @@ pre:hover .copy-code,
   color: var(--accent-contrast);
 }
 
-/* Signature Visual: Cryptographic & Consensus Blueprint */
-.cipher-blueprint {
+/* Signature Visual: Minimal Blueprint Emblem */
+.hero-emblem {
   position: relative;
   width: 100%;
-  max-width: 34rem;
-  margin-inline: auto;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+  max-width: 28rem;
+  margin: 0 auto;
 }
 
-.blueprint-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper-muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.blueprint-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--tip-line);
-  font-weight: 500;
-}
-
-.blueprint-status i {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--tip-line);
-}
-
-.blueprint-body {
-  padding: 1rem 1rem 0.75rem;
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
-    var(--paper-raised);
-}
-
-.blueprint-body svg {
+.hero-emblem svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.bp-frame {
-  fill: var(--paper-raised);
+.emblem-tick {
   stroke: var(--line-strong);
+  stroke-width: 1.1;
+}
+
+.emblem-orbit-outer {
+  stroke: var(--line);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 5;
+}
+
+.emblem-orbit-mid {
+  fill: var(--accent-soft);
+  stroke: var(--accent-border);
   stroke-width: 1.25;
 }
 
-.bp-frame-accent {
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 1.5;
-}
-
-.bp-frame-verified {
-  fill: var(--tip-bg);
-  stroke: var(--tip-line);
-  stroke-width: 1.4;
-}
-
-.bp-wire {
-  fill: none;
+.emblem-orbit-inner {
+  fill: var(--paper-raised);
   stroke: var(--line-strong);
-  stroke-width: 1.4;
+  stroke-width: 1;
 }
 
-.bp-wire-accent {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
+.emblem-axis {
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
-.bp-wire-dashed {
+.emblem-triad {
   fill: none;
-  stroke: var(--line-strong);
+  stroke: var(--accent-border);
   stroke-width: 1.2;
-  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
 }
 
-.bp-node {
+.emblem-shield {
   fill: var(--paper-raised);
   stroke: var(--accent);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
 }
 
-.bp-dot {
+.emblem-core-dot {
   fill: var(--accent);
 }
 
-.bp-dot-verified {
+.emblem-core-stem {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.emblem-node {
+  fill: var(--paper-raised);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.emblem-node-dot {
+  fill: var(--accent);
+}
+
+.emblem-node-dot-alt {
   fill: var(--tip-line);
 }
 
-.bp-label {
-  fill: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
-.bp-sublabel {
+.emblem-label {
   fill: var(--muted);
   font-family: var(--font-mono);
-  font-size: 8.5px;
-}
-
-.bp-accent-label {
-  fill: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
-.bp-verified-label {
-  fill: var(--tip-line);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-}
-
-.blueprint-footer {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  background: var(--paper-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.blueprint-metric {
-  padding: 0.55rem 0.75rem;
-  border-right: 1px solid var(--line);
-}
-
-.blueprint-metric:last-child {
-  border-right: 0;
-}
-
-.blueprint-metric span {
-  display: block;
-  color: var(--muted);
-}
-
-.blueprint-metric strong {
-  display: block;
-  margin-top: 0.1rem;
-  color: var(--ink);
-  font-weight: 600;
+.emblem-marker {
+  fill: var(--paper-raised);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
 }
 
 .home-content {
@@ -2125,6 +2232,8 @@ main.home-shell {
   .right-sidebar,
   .prev-next,
   .search-dialog,
+  .diagram-lightbox,
+  .diagram-expand,
   .copy-code {
     display: none !important;
   }

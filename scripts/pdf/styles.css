@@ -512,6 +512,8 @@ body {
 .prev-next,
 .page-meta,
 .copy-code,
+.diagram-expand,
+.diagram-lightbox,
 .course-index {
   display: none !important;
 }

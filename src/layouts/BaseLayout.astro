@@ -4,6 +4,7 @@ import "@fontsource-variable/inter/wght.css";
 import "../styles/global.css";
 import siteConfig from "../../site.config";
 import { withBase } from "../config";
+import DiagramLightbox from "../components/DiagramLightbox.astro";
 
 interface Props {
   title?: string | undefined;
@@ -75,6 +76,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   </head>
   <body>
     <slot />
+    <DiagramLightbox />
     <script is:inline>
       (() => {
         try {
@@ -310,6 +312,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         document.addEventListener("astro:after-swap", () => {
           const searchDialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]");
           if (searchDialog?.open) searchDialog.close();
+          const diagramDialog = document.querySelector<HTMLDialogElement>("[data-diagram-lightbox]");
+          if (diagramDialog?.open) diagramDialog.close();
 
           const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
           const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");

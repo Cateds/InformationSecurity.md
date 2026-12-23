@@ -1,0 +1,236 @@
+<dialog
+  class="diagram-lightbox"
+  data-diagram-lightbox
+  aria-label="图表放大预览"
+  transition:persist="diagram-lightbox"
+>
+  <div class="diagram-lightbox-panel">
+    <div class="diagram-lightbox-bar">
+      <span class="diagram-lightbox-title" data-diagram-title>图表预览</span>
+      <div class="diagram-lightbox-controls">
+        <button type="button" data-diagram-zoom-out aria-label="缩小">−</button>
+        <span class="diagram-lightbox-zoom" data-diagram-zoom>100%</span>
+        <button type="button" data-diagram-zoom-in aria-label="放大">+</button>
+        <button type="button" data-diagram-zoom-reset aria-label="重置缩放">重置</button>
+        <button type="button" data-diagram-close aria-label="关闭预览">Esc</button>
+      </div>
+    </div>
+    <div class="diagram-lightbox-stage" data-diagram-stage></div>
+  </div>
+</dialog>
+
+<script>
+  const MIN_ZOOM = 0.5;
+  const MAX_ZOOM = 3;
+  const ZOOM_STEP = 0.25;
+
+  let cloneCounter = 0;
+
+  function cloneSvgWithScopedIds(svg: SVGSVGElement): SVGSVGElement {
+    cloneCounter += 1;
+    const prefix = `lb-${cloneCounter}-`;
+    const serialized = new XMLSerializer().serializeToString(svg);
+    const ids = new Set<string>();
+    for (const match of serialized.matchAll(/\sid="([^"]+)"/g)) {
+      if (match[1]) ids.add(match[1]);
+    }
+
+    let scoped = serialized;
+    for (const id of ids) {
+      const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const nextId = `${prefix}${id}`;
+      scoped = scoped
+        .replace(new RegExp(`(\\sid=")${escaped}(")`, "g"), `$1${nextId}$2`)
+        .replace(new RegExp(`(url\\(#)${escaped}(\\))`, "g"), `$1${nextId}$2`)
+        .replace(new RegExp(`((?:xlink:)?href="#)${escaped}(")`, "g"), `$1${nextId}$2`)
+        .replace(new RegExp(`#(${escaped})(?=[\\s{,:.)>\\]])`, "g"), `#${nextId}`);
+    }
+
+    const doc = new DOMParser().parseFromString(scoped, "image/svg+xml");
+    const cloned = doc.documentElement;
+    if (cloned instanceof SVGSVGElement) {
+      return document.importNode(cloned, true) as SVGSVGElement;
+    }
+    return svg.cloneNode(true) as SVGSVGElement;
+  }
+
+  function readSvgSize(svg: SVGSVGElement): { width: number; height: number } {
+    const viewBox = svg.getAttribute("viewBox");
+    if (viewBox) {
+      const parts = viewBox.trim().split(/[\s,]+/).map(Number);
+      const width = parts[2];
+      const height = parts[3];
+      if (width !== undefined && height !== undefined && width > 0 && height > 0) {
+        return { width, height };
+      }
+    }
+    const rect = svg.getBoundingClientRect();
+    return {
+      width: Math.max(rect.width, 320),
+      height: Math.max(rect.height, 200),
+    };
+  }
+
+  function createExpandButton(): HTMLButtonElement {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "diagram-expand";
+    button.dataset.diagramExpand = "true";
+    button.setAttribute("aria-label", "放大查看图表");
+    button.title = "放大查看";
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    return button;
+  }
+
+  function isContentDiagramSvg(svg: SVGSVGElement): boolean {
+    if (svg.closest(".mermaid-diagram, .math, .page-meta, .copy-code, .diagram-expand, button, a")) {
+      return false;
+    }
+    const rect = svg.getBoundingClientRect();
+    return rect.width >= 120 || svg.hasAttribute("viewBox");
+  }
+
+  function initializeDiagramLightbox() {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-diagram-lightbox]");
+    const stage = dialog?.querySelector<HTMLElement>("[data-diagram-stage]");
+    const titleEl = dialog?.querySelector<HTMLElement>("[data-diagram-title]");
+    const zoomEl = dialog?.querySelector<HTMLElement>("[data-diagram-zoom]");
+    const zoomOutBtn = dialog?.querySelector<HTMLButtonElement>("[data-diagram-zoom-out]");
+    const zoomInBtn = dialog?.querySelector<HTMLButtonElement>("[data-diagram-zoom-in]");
+    const zoomResetBtn = dialog?.querySelector<HTMLButtonElement>("[data-diagram-zoom-reset]");
+    const closeBtn = dialog?.querySelector<HTMLButtonElement>("[data-diagram-close]");
+    if (!dialog || !stage || !titleEl || !zoomEl || !zoomOutBtn || !zoomInBtn || !zoomResetBtn || !closeBtn) {
+      return;
+    }
+
+    const stateWindow = window as Window & {
+      __diagramLightboxState?: {
+        bound: boolean;
+        zoom: number;
+        baseWidth: number;
+        baseHeight: number;
+        activeSvg: SVGSVGElement | null;
+      };
+    };
+
+    const state = (stateWindow.__diagramLightboxState ??= {
+      bound: false,
+      zoom: 1,
+      baseWidth: 640,
+      baseHeight: 400,
+      activeSvg: null,
+    });
+
+    const applyZoom = () => {
+      const { activeSvg, zoom, baseWidth, baseHeight } = state;
+      zoomEl.textContent = `${Math.round(zoom * 100)}%`;
+      zoomOutBtn.disabled = zoom <= MIN_ZOOM;
+      zoomInBtn.disabled = zoom >= MAX_ZOOM;
+      if (!activeSvg) return;
+      activeSvg.style.width = `${Math.round(baseWidth * zoom)}px`;
+      activeSvg.style.height = `${Math.round(baseHeight * zoom)}px`;
+      activeSvg.style.maxWidth = "none";
+    };
+
+    const openForSvg = (svg: SVGSVGElement, isMermaid: boolean) => {
+      const cloned = cloneSvgWithScopedIds(svg);
+      cloned.removeAttribute("style");
+      cloned.style.display = "block";
+      cloned.style.flexShrink = "0";
+      cloned.classList.add(isMermaid ? "lightbox-mermaid" : "lightbox-svg");
+
+      const natural = readSvgSize(svg);
+      state.activeSvg = cloned;
+      state.zoom = 1;
+      stage.replaceChildren(cloned);
+
+      const label = svg.getAttribute("aria-label")?.trim();
+      titleEl.textContent = label || (isMermaid ? "Mermaid 图表" : "SVG 图表");
+
+      dialog.showModal();
+      const stageRect = stage.getBoundingClientRect();
+      const availW = Math.max(stageRect.width - 48, 320);
+      const availH = Math.max(stageRect.height - 48, 240);
+      const scale = Math.min(availW / natural.width, availH / natural.height, 2.2);
+      state.baseWidth = Math.max(Math.round(natural.width * scale), 280);
+      state.baseHeight = Math.max(Math.round(natural.height * scale), 160);
+      applyZoom();
+    };
+
+    if (!state.bound) {
+      state.bound = true;
+
+      zoomOutBtn.addEventListener("click", () => {
+        state.zoom = Math.max(MIN_ZOOM, Math.round((state.zoom - ZOOM_STEP) * 100) / 100);
+        applyZoom();
+      });
+
+      zoomInBtn.addEventListener("click", () => {
+        state.zoom = Math.min(MAX_ZOOM, Math.round((state.zoom + ZOOM_STEP) * 100) / 100);
+        applyZoom();
+      });
+
+      zoomResetBtn.addEventListener("click", () => {
+        state.zoom = 1;
+        applyZoom();
+      });
+
+      closeBtn.addEventListener("click", () => dialog.close());
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("close", () => {
+        state.activeSvg = null;
+        stage.replaceChildren();
+      });
+
+      stage.addEventListener(
+        "wheel",
+        (event) => {
+          if (!event.ctrlKey && !event.metaKey) return;
+          event.preventDefault();
+          const delta = event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+          state.zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round((state.zoom + delta) * 100) / 100));
+          applyZoom();
+        },
+        { passive: false },
+      );
+    }
+
+    document.querySelectorAll<HTMLElement>(".document-content .mermaid-diagram").forEach((figure) => {
+      if (figure.querySelector("[data-diagram-expand]")) return;
+      const svg = figure.querySelector<SVGSVGElement>("svg");
+      if (!svg) return;
+      const button = createExpandButton();
+      button.addEventListener("click", () => openForSvg(svg, true));
+      figure.append(button);
+    });
+
+    document.querySelectorAll<SVGSVGElement>(".document-content svg").forEach((svg) => {
+      if (!isContentDiagramSvg(svg)) return;
+      const existing = svg.closest<HTMLElement>(".svg-diagram");
+      if (existing) {
+        if (!existing.querySelector("[data-diagram-expand]")) {
+          const button = createExpandButton();
+          button.addEventListener("click", () => openForSvg(svg, false));
+          existing.append(button);
+        }
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "svg-diagram";
+      svg.parentNode?.insertBefore(wrapper, svg);
+      wrapper.append(svg);
+
+      const button = createExpandButton();
+      button.addEventListener("click", () => openForSvg(svg, false));
+      wrapper.append(button);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initializeDiagramLightbox);
+</script>
