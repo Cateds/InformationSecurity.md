@@ -3,6 +3,7 @@ title: 区块链共识算法 (I)：共识基础、PoW、PoS 与性能指标
 description: "Lec.15 — Blockchain Consensus (I): Foundations, PoW & PoS"
 sidebar:
   order: 13
+card-bg: ../assets/covers/chap13.svg
 ---
 
 ## 共识基础与两类故障模型

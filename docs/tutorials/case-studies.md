@@ -3,6 +3,7 @@ title: 课外案例研究与专题选读
 description: Case Studies & Supplementary Use Cases
 sidebar:
   order: 5
+card-bg: ../assets/covers/tut-cases.svg
 ---
 
 ## 1. 十篇 Case Study 决策权衡速览

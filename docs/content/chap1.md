@@ -3,6 +3,7 @@ title: 信息安全基础
 description: Lec.1–2 — Fundamentals of Information Security
 sidebar:
   order: 1
+card-bg: ../assets/covers/chap1.svg
 ---
 
 ## 价值、风险与安全经济学

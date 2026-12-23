@@ -3,6 +3,7 @@ title: 公钥密码、数论与签名手算练习
 description: Public-Key Cryptography, Modular Arithmetic & Digital Signatures
 sidebar:
   order: 2
+card-bg: ../assets/covers/tut-crypto.svg
 ---
 
 ## Activity 1：Which Key Does Which Job?

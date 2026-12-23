@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" role="img" aria-label="Information Security Foundations — CIA Triad">
+<path d="M14 22V14h8M306 22V14h-8M14 158v8h8M306 158v8h-8" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="160" cy="96" r="56" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+<polygon points="160,40 218,136 102,136" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M160 80l13 5.5v10c0 7.5-5.2 12.8-13 15.5-7.8-2.7-13-8-13-15.5v-10L160 80Z" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="160" cy="94" r="2.5" fill="var(--accent)" stroke="none" stroke-width="0"/>
+  <circle cx="160" cy="40" r="15" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="160" y="43.5" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">C</text>
+  <circle cx="102" cy="136" r="15" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="102" y="139.5" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">I</text>
+  <circle cx="218" cy="136" r="15" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="218" y="139.5" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">A</text>
+  <text x="160" y="162" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="7" font-weight="500">CONF · INTEG · AVAIL</text>
+</svg>

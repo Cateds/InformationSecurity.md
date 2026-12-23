@@ -3,6 +3,7 @@ title: 网络准入、恶意软件与事件诊断
 description: Network Access Control, 802.1X, Malware & Incident Diagnosis
 sidebar:
   order: 4
+card-bg: ../assets/covers/tut-netsec.svg
 ---
 
 ## 1. Activity A05 / A10：Evaluate Four Access Designs

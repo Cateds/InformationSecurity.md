@@ -3,6 +3,7 @@ title: CIA 三元组与威胁风险建模
 description: CIA Triad, Threat Vector Design & Risk-Based Decisions
 sidebar:
   order: 1
+card-bg: ../assets/covers/tut-cia.svg
 ---
 
 ## 1. CIA Triad Case Analysis（课堂练习）

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" role="img" aria-label="Wireless Blockchain Frontier Applications">
+<path d="M14 22V14h8M306 22V14h-8M14 158v8h8M306 158v8h-8" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="160" cy="90" r="50" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="160" cy="90" r="18" fill="var(--tip-bg)" stroke="var(--tip-line)" stroke-width="1.5"/>
+  <text x="160" y="93" text-anchor="middle" fill="var(--tip-line)" font-family="var(--font-mono)" font-size="6.8" font-weight="700">EDGE</text>
+  <line x1="160" y1="90" x2="210" y2="90" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="210" cy="90" r="8" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <line x1="160" y1="90" x2="185" y2="133" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="185" cy="133" r="8" fill="var(--paper-raised)" stroke="var(--line-strong)" stroke-width="1.4"/>
+  <line x1="160" y1="90" x2="135" y2="133" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="135" cy="133" r="8" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <line x1="160" y1="90" x2="110" y2="90" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="110" cy="90" r="8" fill="var(--paper-raised)" stroke="var(--line-strong)" stroke-width="1.4"/>
+  <line x1="160" y1="90" x2="135" y2="47" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="135" cy="47" r="8" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.4"/>
+  <line x1="160" y1="90" x2="185" y2="47" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="185" cy="47" r="8" fill="var(--paper-raised)" stroke="var(--line-strong)" stroke-width="1.4"/>
+  <text x="160" y="162" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="6.8" font-weight="500">CAV · D2D CACHING · BDRFL</text>
+</svg>

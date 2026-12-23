@@ -3,6 +3,7 @@ title: 分布式账本技术 (DLT) 与区块链基础
 description: Lec.11 — Introduction to Distributed Ledger Technology and Blockchain
 sidebar:
   order: 10
+card-bg: ../assets/covers/chap10.svg
 ---
 
 ## 分布式账本技术 (DLT)

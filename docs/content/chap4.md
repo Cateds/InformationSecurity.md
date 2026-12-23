@@ -3,6 +3,7 @@ title: 高级加密标准 (AES)
 description: Lec.5 — The Advanced Encryption Standard
 sidebar:
   order: 4
+card-bg: ../assets/covers/chap4.svg
 ---
 
 ## 为什么放弃 Feistel：SPN 与基本参数

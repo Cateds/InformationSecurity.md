@@ -3,6 +3,7 @@ title: 区块链系统概览：分类、维护、节点角色与六层架构
 description: Lec.12 — Overview of Blockchain System
 sidebar:
   order: 11
+card-bg: ../assets/covers/chap11.svg
 ---
 
 ## 区块链网络分类

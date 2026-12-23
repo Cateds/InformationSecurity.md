@@ -3,6 +3,7 @@ title: 模拟卷真题解析 (Mock Exam)
 description: UESTC4036 — Mock Exam
 sidebar:
   order: 2
+card-bg: ../assets/covers/paper-mock.svg
 ---
 
 > 答案由 Gemini Neon 提供，仅供参考。

@@ -3,6 +3,7 @@ title: 区块链赋能认知无线电网络 (CRN)
 description: Lec.18 — Blockchain-Enabled Cognitive Radio Networks
 sidebar:
   order: 15
+card-bg: ../assets/covers/chap15.svg
 ---
 
 ## 无线频谱与动态频谱接入 (DSA)

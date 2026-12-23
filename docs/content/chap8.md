@@ -3,6 +3,7 @@ title: 安全协议实战：新鲜性、Kerberos、TLS 1.3 与网络接入控制
 description: Lec.9 — Security Protocols in Practice
 sidebar:
   order: 8
+card-bg: ../assets/covers/chap8.svg
 ---
 
 ## 协议正确性与新鲜性

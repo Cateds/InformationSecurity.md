@@ -3,6 +3,7 @@ title: 古典密码学方法
 description: Lec.3 — Classical Cryptography and Cryptanalysis
 sidebar:
   order: 2
+card-bg: ../assets/covers/chap2.svg
 ---
 
 ## 密码模型与安全性定义

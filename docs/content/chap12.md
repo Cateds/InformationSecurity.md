@@ -3,6 +3,7 @@ title: 区块链工作原理：执行流程、治理机制、主流平台与扩�
 description: Lec.13–14 — Blockchain Working Principles
 sidebar:
   order: 12
+card-bg: ../assets/covers/chap12.svg
 ---
 
 ## 区块链通用工作流程

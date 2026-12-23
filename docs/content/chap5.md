@@ -3,6 +3,7 @@ title: 对称密码的安全使用：工作模式、随机数与完整性
 description: Lec.6 — Using Symmetric Cryptography Securely
 sidebar:
   order: 5
+card-bg: ../assets/covers/chap5.svg
 ---
 
 ## 分组密码工作模式

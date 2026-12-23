@@ -3,6 +3,7 @@ title: 网络安全：威胁、攻击与纵深防御
 description: "Lec.10 — Network Security: Threats, Attacks and Defences"
 sidebar:
   order: 9
+card-bg: ../assets/covers/chap9.svg
 ---
 
 ## 恶意软件：传播与载荷分离

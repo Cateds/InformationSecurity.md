@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" role="img" aria-label="Network Security and Defense in Depth">
+<path d="M14 22V14h8M306 22V14h-8M14 158v8h8M306 158v8h-8" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="160" cy="92" r="64" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="160" cy="92" r="48" fill="var(--accent-soft)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <circle cx="160" cy="92" r="32" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="1.3"/>
+  <circle cx="160" cy="92" r="16" fill="var(--tip-bg)" stroke="var(--tip-line)" stroke-width="1.5"/>
+  <text x="160" y="95" text-anchor="middle" fill="var(--tip-line)" font-family="var(--font-mono)" font-size="6.8" font-weight="700">DATA</text>
+  <text x="160" y="68" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="6.2" font-weight="600">APP</text>
+  <text x="160" y="52" text-anchor="middle" fill="var(--text)" font-family="var(--font-mono)" font-size="6.2" font-weight="600">HOST</text>
+  <text x="160" y="36" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="6.2" font-weight="600">PERIMETER</text>
+  <line x1="48" y1="92" x2="92" y2="92" stroke="var(--line-strong)" stroke-width="1.4"/>
+<path d="M88 88l5 4-5 4" stroke="var(--line-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="96" y1="84" x2="96" y2="100" stroke="var(--accent)" stroke-width="2"/>
+  <text x="160" y="169" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="6.6" font-weight="500">DEFENSE IN DEPTH · IDS · FW</text>
+</svg>

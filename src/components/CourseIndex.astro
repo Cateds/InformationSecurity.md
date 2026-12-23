@@ -20,59 +20,92 @@ const imageFiles = import.meta.glob<ImageMetadata>("/docs/**/*.{avif,gif,jpeg,jp
   import: "default",
 });
 
-function firstImage(source: string): string | undefined {
-  const markdownImage = source.match(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/);
-  if (markdownImage?.[1]) return markdownImage[1];
-  return source.match(/<img\s+[^>]*src=["']([^"']+)["']/i)?.[1];
-}
+const svgFiles = import.meta.glob<string>("/docs/**/*.svg", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
 
-function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): string | undefined {
+type CardMedia =
+  | { kind: "svg"; markup: string }
+  | { kind: "image"; src: string };
+
+function resolveCardMedia(page: ResolvedSidebarPage["page"]): CardMedia | undefined {
+  const imagePath = page.entry.data["card-bg"];
   if (!imagePath) return undefined;
-  if (/^(?:https?:)?\/\//.test(imagePath) || imagePath.startsWith("data:")) return imagePath;
-  if (imagePath.startsWith("/")) return withBase(imagePath, base);
+  if (/^(?:https?:)?\/\//.test(imagePath) || imagePath.startsWith("data:")) {
+    return { kind: "image", src: imagePath };
+  }
+  if (imagePath.startsWith("/")) {
+    return { kind: "image", src: withBase(imagePath, base) };
+  }
   if (!page.entry.filePath) return undefined;
 
   const sourcePath = path.relative(process.cwd(), path.resolve(page.entry.filePath)).replaceAll("\\", "/");
-  const imageKey = `/${path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), imagePath))}`;
-  return imageFiles[imageKey]?.src;
+  const assetKey = `/${path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), imagePath))}`;
+  if (assetKey.toLowerCase().endsWith(".svg")) {
+    const markup = svgFiles[assetKey];
+    return markup ? { kind: "svg", markup } : undefined;
+  }
+  const src = imageFiles[assetKey]?.src;
+  return src ? { kind: "image", src } : undefined;
+}
+
+function groupPrefix(label: string): string {
+  const lower = label.toLowerCase();
+  if (lower.includes("tutorial")) return "TUT";
+  if (lower.includes("paper") || lower.includes("exam")) return "EXM";
+  return "LEC";
+}
+
+function groupUnit(label: string): string {
+  const lower = label.toLowerCase();
+  if (lower.includes("paper") || lower.includes("exam")) return "份";
+  if (lower.includes("tutorial")) return "篇";
+  return "讲";
 }
 ---
 
 <div class="course-index">
-  {groups.map((group) => (
-    <section class="index-group">
-      <div class="index-group-head">
-        <h2>{group.label}</h2>
-        <span class="index-group-count">{String(group.pages.length).padStart(2, "0")} 讲</span>
-      </div>
-      <div class="course-card-grid">
-        {group.pages.map((item, index) => {
-          const source = item.page.entry.body ?? "";
-          const cardBackground = (item.page.entry.data as { "card-bg"?: string })["card-bg"];
-          const imagePath = cardBackground ?? firstImage(source);
-          const imageSrc = resolveImage(item.page, imagePath);
-          const seq = String(index + 1).padStart(2, "0");
-          return (
-            <a class:list={["course-card", { "has-media": Boolean(imageSrc) }]} href={withBase(item.page.pathname, base)} data-astro-prefetch>
-              {imageSrc && (
-                <span class="course-card-media" aria-hidden="true">
-                  <img src={imageSrc} alt="" loading="lazy" decoding="async" />
+  {groups.map((group) => {
+    const prefix = groupPrefix(group.label);
+    const unit = groupUnit(group.label);
+    return (
+      <section class="index-group">
+        <div class="index-group-head">
+          <h2>{group.label}</h2>
+          <span class="index-group-count">{String(group.pages.length).padStart(2, "0")} {unit}</span>
+        </div>
+        <div class="course-card-grid">
+          {group.pages.map((item, index) => {
+            const media = resolveCardMedia(item.page);
+            const seq = String(index + 1).padStart(2, "0");
+            return (
+              <a class:list={["course-card", { "has-media": Boolean(media) }]} href={withBase(item.page.pathname, base)} data-astro-prefetch>
+                {media && (
+                  <span class:list={["course-card-media", { "is-svg": media.kind === "svg" }]} aria-hidden="true">
+                    {media.kind === "svg" ? (
+                      <Fragment set:html={media.markup} />
+                    ) : (
+                      <img src={media.src} alt="" loading="lazy" decoding="async" />
+                    )}
+                  </span>
+                )}
+                <span class="course-card-body">
+                  <span class="course-card-meta">
+                    <span class="course-card-seq">{prefix} {seq}</span>
+                    <span class="course-card-read">{item.page.readingMinutes} min</span>
+                  </span>
+                  <strong>{item.label}</strong>
+                  <span class="course-card-desc">{item.page.entry.data.description ?? "暂无简介。"}</span>
                 </span>
-              )}
-              <span class="course-card-body">
-                <span class="course-card-meta">
-                  <span class="course-card-seq">LEC {seq}</span>
-                  <span class="course-card-read">{item.page.readingMinutes} min</span>
-                </span>
-                <strong>{item.label}</strong>
-                <span class="course-card-desc">{item.page.entry.data.description ?? "暂无简介。"}</span>
-              </span>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  ))}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
 </div>
 
 <style>
@@ -151,8 +184,24 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
     width: 100%;
     aspect-ratio: 16 / 9;
     border-bottom: 1px solid var(--line);
-    background: var(--paper-muted);
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      var(--paper-muted);
     overflow: hidden;
+  }
+
+  .course-card-media.is-svg {
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      var(--paper);
+  }
+
+  .course-card-media :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .course-card-media img {

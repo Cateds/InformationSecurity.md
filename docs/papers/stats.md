@@ -3,6 +3,7 @@ title: 往年题知识点与考频总结
 description: Exam Topic Distribution & Frequency Analysis (2022–2025 + Mock)
 sidebar:
   order: 1
+card-bg: ../assets/covers/paper-stats.svg
 ---
 
 ## 历年考点全景分布

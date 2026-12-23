@@ -3,6 +3,7 @@ title: 分组密码与数据加密标准 (DES)
 description: Lec.4 — Block Ciphers and the Data Encryption Standard
 sidebar:
   order: 3
+card-bg: ../assets/covers/chap3.svg
 ---
 
 ## 流密码、分组密码与理想分组密码

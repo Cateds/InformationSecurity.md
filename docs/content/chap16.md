@@ -3,6 +3,7 @@ title: 无线区块链前沿应用：智能网联汽车 (CAV) 与 D2D 缓存
 description: Lec.19–20 — Blockchain Applications for CAV & D2D Caching
 sidebar:
   order: 16
+card-bg: ../assets/covers/chap16.svg
 ---
 
 ## 案例一：智能网联汽车安全驾驶评估 (BEST)

@@ -3,6 +3,7 @@ title: 区块链共识算法 (II)：Paxos、Raft 与 PBFT
 description: "Lec.16–17 — Blockchain Consensus (II): Paxos, Raft & PBFT"
 sidebar:
   order: 14
+card-bg: ../assets/covers/chap14.svg
 ---
 
 ## Paxos：非拜占庭容错的基石

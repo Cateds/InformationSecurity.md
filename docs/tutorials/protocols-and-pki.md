@@ -3,6 +3,7 @@ title: 证书验证、安全协议与 TLS 综合
 description: Certificate Validation, Security Protocols & TLS 1.3
 sidebar:
   order: 3
+card-bg: ../assets/covers/tut-pki.svg
 ---
 
 ## 1. Activity A01 / A10：Certificate Validation — Find the Problems

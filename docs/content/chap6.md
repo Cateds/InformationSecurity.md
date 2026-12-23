@@ -3,6 +3,7 @@ title: 公钥密码学：RSA、Diffie–Hellman 与混合加密
 description: Lec.7 — Public-Key Cryptography
 sidebar:
   order: 6
+card-bg: ../assets/covers/chap6.svg
 ---
 
 ## 核心思想：一把钥匙变两把

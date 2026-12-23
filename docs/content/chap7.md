@@ -3,6 +3,7 @@ title: 数字签名、证书与公钥基础设施 (PKI)
 description: Lec.8 — Digital Signatures, Certificates and PKI
 sidebar:
   order: 7
+card-bg: ../assets/covers/chap7.svg
 ---
 
 ## 数字签名
