@@ -22,7 +22,7 @@ export async function renderMermaid(source: string): Promise<string> {
         theme: "base",
         themeVariables: {
           background: "transparent",
-          fontFamily: "Inter, sans-serif",
+          fontFamily: '"Inter Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif',
           primaryColor: "#f1f1ef",
           primaryTextColor: "#20201f",
           primaryBorderColor: "#868681",
@@ -37,6 +37,9 @@ export async function renderMermaid(source: string): Promise<string> {
         flowchart: {
           curve: "basis",
           htmlLabels: false,
+          padding: 20,
+          nodeSpacing: 40,
+          rankSpacing: 44,
         },
       },
     });

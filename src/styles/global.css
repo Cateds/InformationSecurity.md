@@ -858,6 +858,10 @@ pre:hover .copy-code,
   content: "安全警示 / Vulnerability";
 }
 
+.callout[data-callout-label]::before {
+  content: attr(data-callout-label);
+}
+
 .callout > :first-child {
   margin-top: 0;
 }
