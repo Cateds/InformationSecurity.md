@@ -1,14 +1,11 @@
-import path from "node:path";
 import { defineMdastPlugin, markdownToHtml } from "satteri";
 import type { SiteConfig } from "../config";
 import { productionBase, withBase } from "../config";
 import type { DocImageMap } from "./doc-images";
 import type { DocumentGraph } from "./documents";
+import { resolveAbsoluteUrl } from "./llms";
 import { mathImageSrc } from "./math-images";
 import { mermaidImageSrc } from "./mermaid-images";
-import { DOCUMENT_EXTENSIONS, documentIdToPathname } from "./routes";
-
-const EXTERNAL_URL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 const CALLOUT_LABELS: Record<string, string> = {
   note: "说明 / Note",
@@ -42,76 +39,6 @@ function cdata(value: string): string {
     if (code === 0x09 || code === 0x0a || code === 0x0d || code >= 0x20) clean += char;
   }
   return `<![CDATA[${clean.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
-}
-
-function splitSuffix(url: string): { pathname: string; suffix: string } {
-  const index = url.search(/[?#]/);
-  return index < 0
-    ? { pathname: url, suffix: "" }
-    : { pathname: url.slice(0, index), suffix: url.slice(index) };
-}
-
-function safeDecode(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
-}
-
-function absoluteAssetUrl(src: string, origin: string, base: string): string {
-  if (EXTERNAL_URL.test(src)) return src.startsWith("//") ? `https:${src}` : src;
-  const pathname = src.startsWith("/") ? src : `/${src}`;
-  if (base !== "/" && (pathname === base.slice(0, -1) || pathname.startsWith(base))) {
-    return `${origin}${pathname}`;
-  }
-  return `${origin}${withBase(pathname, base)}`;
-}
-
-function resolveAbsoluteUrl(
-  rawUrl: string,
-  isImage: boolean,
-  sourceId: string,
-  origin: string,
-  base: string,
-  images: DocImageMap,
-): string {
-  if (!rawUrl || EXTERNAL_URL.test(rawUrl)) return rawUrl;
-
-  const { pathname, suffix } = splitSuffix(rawUrl);
-  const sourcePathname = documentIdToPathname(sourceId);
-
-  if (!pathname) {
-    return `${origin}${withBase(sourcePathname, base)}${suffix}`;
-  }
-
-  if (pathname.startsWith("/")) {
-    if (isImage) {
-      const asset = images[`/docs/${pathname.replace(/^\/+/, "")}`];
-      if (asset) return `${absoluteAssetUrl(asset.src, origin, base)}${suffix}`;
-    }
-    return `${origin}${withBase(pathname, base)}${suffix}`;
-  }
-
-  const resolved = path.posix.normalize(
-    path.posix.join(path.posix.dirname(sourceId), safeDecode(pathname)),
-  );
-  if (resolved.startsWith("../") || resolved === "..") {
-    return `${origin}${withBase(`/${resolved}`, base)}${suffix}`;
-  }
-
-  const ext = path.posix.extname(resolved).toLowerCase();
-  if (!isImage && DOCUMENT_EXTENSIONS.includes(ext as (typeof DOCUMENT_EXTENSIONS)[number])) {
-    const route = documentIdToPathname(resolved.slice(0, -ext.length));
-    return `${origin}${withBase(route, base)}${suffix}`;
-  }
-
-  if (isImage) {
-    const asset = images[`/docs/${resolved}`];
-    if (asset) return `${absoluteAssetUrl(asset.src, origin, base)}${suffix}`;
-  }
-
-  return `${origin}${withBase(`/${resolved}`, base)}${suffix}`;
 }
 
 export interface RenderFeedHtmlOptions {
