@@ -41,26 +41,31 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
 <div class="course-index">
   {groups.map((group) => (
     <section class="index-group">
-      <h2>{group.label}</h2>
+      <div class="index-group-head">
+        <h2>{group.label}</h2>
+        <span class="index-group-count">{String(group.pages.length).padStart(2, "0")} 讲</span>
+      </div>
       <div class="course-card-grid">
         {group.pages.map((item, index) => {
           const source = item.page.entry.body ?? "";
           const cardBackground = (item.page.entry.data as { "card-bg"?: string })["card-bg"];
           const imagePath = cardBackground ?? firstImage(source);
           const imageSrc = resolveImage(item.page, imagePath);
+          const seq = String(index + 1).padStart(2, "0");
           return (
-            <a class="course-card" href={withBase(item.page.pathname, base)} data-astro-prefetch>
-              <span class="course-card-media" aria-hidden="true">
-                {imageSrc ? (
+            <a class:list={["course-card", { "has-media": Boolean(imageSrc) }]} href={withBase(item.page.pathname, base)} data-astro-prefetch>
+              {imageSrc && (
+                <span class="course-card-media" aria-hidden="true">
                   <img src={imageSrc} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span class="course-card-fallback"></span>
-                )}
-              </span>
+                </span>
+              )}
               <span class="course-card-body">
-                <small>{group.label} · {String(index + 1).padStart(2, "0")}</small>
+                <span class="course-card-meta">
+                  <span class="course-card-seq">LEC {seq}</span>
+                  <span class="course-card-read">{item.page.readingMinutes} min</span>
+                </span>
                 <strong>{item.label}</strong>
-                <span>{item.page.entry.data.description ?? "暂无简介。"}</span>
+                <span class="course-card-desc">{item.page.entry.data.description ?? "暂无简介。"}</span>
               </span>
             </a>
           );
@@ -72,16 +77,16 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
 
 <style>
   :global(.document-shell:has(.course-index)) {
-    padding-right: 4rem;
+    padding-right: 3.5rem;
   }
 
   :global(.document-content:has(.course-index)) {
-    width: min(100%, 78rem);
+    width: min(100%, 72rem);
   }
 
   .course-index {
     display: grid;
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     gap: clamp(2rem, 4vw, 3rem);
   }
 
@@ -89,68 +94,68 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
     min-width: 0;
   }
 
+  .index-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+    gap: 1rem;
+  }
+
   .index-group h2 {
-    margin: 0 0 1rem;
+    margin: 0;
     border: 0;
     padding: 0;
-    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  }
+
+  .index-group-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .course-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.75rem, 11.5rem));
-    justify-content: center;
-    gap: clamp(0.85rem, 1.8vw, 1.2rem);
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.9rem;
   }
 
   .course-card {
     position: relative;
-    display: block;
-    aspect-ratio: 3 / 4;
-    height: auto;
-    border: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
-    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--paper-raised);
     color: inherit;
     text-decoration: none;
-    box-shadow: var(--shadow-sm), 0 18px 45px color-mix(in srgb, var(--ink) 8%, transparent);
-    transform: translateZ(0);
-    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
   }
 
   .course-card:hover,
   .course-card:focus-visible {
-    border-color: var(--line-strong);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent-soft) 55%, var(--paper-raised));
     box-shadow: var(--shadow-md);
-    transform: translateY(-3px);
   }
 
   .course-card-media {
-    position: absolute;
-    inset: 0;
+    position: relative;
     display: block;
     width: 100%;
-    height: 100%;
-  }
-
-  .course-card-media {
-    background:
-      radial-gradient(circle at 18% 0%, var(--graphite-soft), transparent 42%),
-      var(--paper-muted);
-  }
-
-  .course-card-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 38%, color-mix(in srgb, var(--ink) 28%, transparent));
-    pointer-events: none;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-muted);
+    overflow: hidden;
   }
 
   .course-card-media img {
-    position: absolute;
-    inset: 0;
     display: block;
     width: 100%;
     max-width: none;
@@ -162,57 +167,33 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
     box-shadow: none;
     object-fit: cover;
     object-position: center;
-    transition: transform 360ms ease;
-  }
-
-  .course-card:hover .course-card-media img,
-  .course-card:focus-visible .course-card-media img {
-    transform: scale(1.035);
-  }
-
-  .course-card-fallback {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    background:
-      linear-gradient(135deg, var(--graphite-soft), transparent 42%),
-      linear-gradient(315deg, color-mix(in srgb, var(--ink) 8%, transparent), transparent 48%),
-      var(--paper-muted);
   }
 
   .course-card-body {
-    position: absolute;
-    inset: auto 0 0;
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
-    justify-content: center;
-    height: auto;
-    min-height: 30%;
-    border-top: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
-    padding: 0.65rem 0.85rem;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--paper-raised) 76%, transparent);
-    backdrop-filter: blur(18px) saturate(1.22);
-    -webkit-backdrop-filter: blur(18px) saturate(1.22);
-    transition: background-color 220ms ease;
+    padding: 0.95rem 1.05rem 1.05rem;
+    gap: 0.4rem;
   }
 
-  .course-card:hover .course-card-body,
-  .course-card:focus-visible .course-card-body {
-    justify-content: flex-end;
-    background: color-mix(in srgb, var(--paper-raised) 84%, transparent);
+  .course-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .course-card-body small {
-    margin-bottom: 0.2rem;
+  .course-card-seq {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .course-card-read {
     color: var(--muted);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-    text-transform: uppercase;
   }
 
   .course-card-body strong {
@@ -220,32 +201,23 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
     color: var(--ink);
     font-family: var(--font-display);
     font-size: 1.04rem;
-    line-height: 1.25;
+    font-weight: 650;
+    line-height: 1.35;
   }
 
-  .course-card-body > span {
-    max-height: 0;
-    margin-top: 0;
-    overflow: hidden;
+  .course-card-desc {
     color: var(--muted);
-    opacity: 0;
-    transform: translateY(0.3rem);
-    font-size: 0.78rem;
-    line-height: 1.45;
-    transition: max-height 280ms ease, margin-top 280ms ease, opacity 180ms ease, transform 220ms ease;
-  }
-
-  .course-card:hover .course-card-body > span,
-  .course-card:focus-visible .course-card-body > span {
-    max-height: 4.5rem;
-    margin-top: 0.4rem;
-    opacity: 1;
-    transform: translateY(0);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   @media (max-width: 72rem) {
     :global(.document-shell:has(.course-index)) {
-      padding-right: 3rem;
+      padding-right: 2.75rem;
     }
   }
 
@@ -254,26 +226,13 @@ function resolveImage(page: ResolvedSidebarPage["page"], imagePath?: string): st
       padding-right: 1.15rem;
     }
 
-  }
-
-  @media (max-width: 36rem) {
     .course-card-grid {
-      grid-template-columns: repeat(2, minmax(0, 11.5rem));
+      grid-template-columns: 1fr;
     }
-  }
-
-  @media (max-width: 22rem) {
-    .course-card-grid {
-      grid-template-columns: minmax(0, 11.5rem);
-    }
-
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .course-card,
-    .course-card-media img,
-    .course-card-body,
-    .course-card-body > span {
+    .course-card {
       transition: none;
     }
   }

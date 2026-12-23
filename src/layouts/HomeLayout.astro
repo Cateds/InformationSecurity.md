@@ -29,17 +29,29 @@ type HeroAction = { label: string; href: string; primary?: boolean | undefined }
           {hero?.eyebrow && <span class="hero-title-sub">{hero.eyebrow}</span>}
         </h1>
         {hero?.tagline && <p class="hero-tagline">{hero.tagline}</p>}
+        <div class="hero-syllabus" aria-label="课程核心模块">
+          <span>Classical &amp; Block Ciphers</span>
+          <span>Public-Key &amp; PKI</span>
+          <span>Network Security</span>
+          <span>Blockchain &amp; PBFT</span>
+        </div>
         {hero?.actions && (
           <div class="hero-actions">
-            {hero.actions.map((action: HeroAction) => (
-              <a
-                class:list={["hero-action", { primary: action.primary }]}
-                href={withBase(action.href, base)}
-                data-astro-prefetch={!action.href.startsWith("http")}
-              >
-                {action.label}<span aria-hidden="true">↗</span>
-              </a>
-            ))}
+            {hero.actions.map((action: HeroAction) => {
+              const isExternal = action.href.startsWith("http");
+              return (
+                <a
+                  class:list={["hero-action", { primary: action.primary }]}
+                  href={withBase(action.href, base)}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noreferrer" : undefined}
+                  data-astro-prefetch={!isExternal}
+                >
+                  {action.label}
+                  {isExternal && <span aria-hidden="true">↗</span>}
+                </a>
+              );
+            })}
           </div>
         )}
       </div>

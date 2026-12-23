@@ -22,9 +22,26 @@ export default function QuizCard(props: QuizCardProps) {
   const [selected, setSelected] = createSignal<string>();
   const answer = () => props.answer.trim().toUpperCase();
   const answered = () => selected() !== undefined;
+  const isCorrect = () => answered() && selected() === answer();
 
   return (
-    <section class={["quiz-card", { answered: answered() }]} id={props.id}>
+    <section
+      class={[
+        "quiz-card",
+        {
+          answered: answered(),
+          "answered-correct": isCorrect(),
+          "answered-incorrect": answered() && !isCorrect(),
+        },
+      ]}
+      id={props.id}
+    >
+      <div class="quiz-header">
+        <span>自测题 · Self-Check</span>
+        <span class="quiz-status">
+          {!answered() ? "未作答" : isCorrect() ? "验证通过" : "答案有误"}
+        </span>
+      </div>
       <p class="question-title">
         <Show when={props.number}><strong>{props.number}</strong></Show>
         <span innerHTML={props.prompt} />

@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill-rule="evenodd" d="M81 36 64 0 47 36l-1 2-9-10a6 6 0 0 0-9 9l10 10h-2L0 64l36 17h2L28 91a6 6 0 1 0 9 9l9-10 1 2 17 36 17-36v-2l9 10a6 6 0 1 0 9-9l-9-9 2-1 36-17-36-17-2-1 9-9a6 6 0 1 0-9-9l-9 10v-2Zm-17 2-2 5c-4 8-11 15-19 19l-5 2 5 2c8 4 15 11 19 19l2 5 2-5c4-8 11-15 19-19l5-2-5-2c-8-4-15-11-19-19l-2-5Z" clip-rule="evenodd"/><path d="M118 19a6 6 0 0 0-9-9l-3 3a6 6 0 1 0 9 9l3-3Zm-96 4c-2 2-6 2-9 0l-3-3a6 6 0 1 1 9-9l3 3c3 2 3 6 0 9Zm0 82c-2-2-6-2-9 0l-3 3a6 6 0 1 0 9 9l3-3c3-2 3-6 0-9Zm96 4a6 6 0 0 1-9 9l-3-3a6 6 0 1 1 9-9l3 3Z"/><style>path{fill:#000}@media (prefers-color-scheme:dark){path{fill:#fff}}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #f3f5f6; stroke: #4c6d89; }
+    .fg { stroke: #4c6d89; }
+    .core { fill: #4c6d89; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #15191f; stroke: #7f9fb8; }
+      .fg { stroke: #7f9fb8; }
+      .core { fill: #7f9fb8; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="28" height="28" rx="5" stroke-width="2" />
+  <path class="fg" d="M16 6.5 24 10v6.2c0 4.8-3.4 8.2-8 9.8-4.6-1.6-8-5-8-9.8V10l8-3.5Z" stroke-width="1.8" stroke-linejoin="round" />
+  <circle class="core" cx="16" cy="14.5" r="2.2" />
+  <path class="fg" d="M16 16.5v4" stroke-width="1.8" stroke-linecap="round" />
+</svg>

@@ -7,52 +7,99 @@ const { kind } = Astro.props;
 ---
 
 {kind === "security" && (
-  <div class="security-figure" aria-label="多层防御架构示意图">
-    <div class="security-meta">
-      <span>defense grid</span>
-      <span class="security-status"><i aria-hidden="true"></i> secured</span>
+  <figure class="cipher-blueprint" aria-label="密码学与分布式共识架构蓝图">
+    <div class="blueprint-bar">
+      <span>spec · UESTC4036 / crypto + dlt</span>
+      <span class="blueprint-status"><i aria-hidden="true"></i> verified</span>
     </div>
-    <svg viewBox="0 0 440 440" role="img" aria-hidden="true">
-      <path class="security-grid" d="M40 40H400M40 100H400M40 160H400M40 220H400M40 280H400M40 340H400M40 400H400M40 40V400M100 40V400M160 40V400M220 40V400M280 40V400M340 40V400M400 40V400" />
+    <div class="blueprint-body">
+      <svg viewBox="0 0 460 320" role="img" aria-hidden="true">
+        {/* Layer 1: Symmetric / Asymmetric Cryptographic Pipeline */}
+        <text class="bp-sublabel" x="20" y="24">01 / CRYPTOGRAPHIC PRIMITIVES &amp; PROTOCOLS</text>
 
-      <circle class="security-ring security-ring-outer" cx="220" cy="220" r="160" />
-      <circle class="security-ring" cx="220" cy="220" r="105" />
-      <circle class="security-ring security-ring-inner" cx="220" cy="220" r="55" />
+        {/* Plaintext Block */}
+        <rect class="bp-frame" x="20" y="40" width="96" height="58" rx="4" />
+        <text class="bp-label" x="32" y="62">Plaintext</text>
+        <text class="bp-sublabel" x="32" y="80">M ∈ &#123;0,1&#125;ⁿ</text>
 
-      <circle class="security-core" cx="220" cy="220" r="9" />
+        {/* Wire 1 -> Cipher */}
+        <line class="bp-wire-accent" x1="116" y1="69" x2="156" y2="69" />
+        <circle class="bp-dot bp-pulse" cx="136" cy="69" r="3" />
 
-      <line class="security-link" x1="220" y1="60" x2="220" y2="220" />
-      <line class="security-link" x1="380" y1="220" x2="220" y2="220" />
-      <line class="security-link" x1="220" y1="380" x2="220" y2="220" />
-      <line class="security-link" x1="60" y1="220" x2="220" y2="220" />
+        {/* Cipher Core (AES / Feistel / RSA) */}
+        <rect class="bp-frame-accent" x="156" y="34" width="144" height="70" rx="4" />
+        <text class="bp-accent-label" x="228" y="56" text-anchor="middle">E(K, M) / S-Box</text>
+        <text class="bp-sublabel" x="228" y="74" text-anchor="middle">DES · AES · RSA · PKI</text>
+        <line class="bp-wire-dashed" x1="172" y1="86" x2="284" y2="86" />
+        <text class="bp-sublabel" x="228" y="97" text-anchor="middle">key_schedule ⊕ round_fn</text>
 
-      <g class="security-node">
-        <circle cx="220" cy="60" r="14" />
-        <circle cx="220" cy="60" r="4.5" />
-      </g>
-      <g class="security-node">
-        <circle cx="380" cy="220" r="14" />
-        <circle cx="380" cy="220" r="4.5" />
-      </g>
-      <g class="security-node">
-        <circle cx="220" cy="380" r="14" />
-        <circle cx="220" cy="380" r="4.5" />
-      </g>
-      <g class="security-node">
-        <circle cx="60" cy="220" r="14" />
-        <circle cx="60" cy="220" r="4.5" />
-      </g>
+        {/* Wire 2 -> Ciphertext / Signature */}
+        <line class="bp-wire-accent" x1="300" y1="69" x2="340" y2="69" />
+        <circle class="bp-dot bp-pulse-delay" cx="320" cy="69" r="3" />
 
-      <g class="security-packets">
-        <rect class="security-packet" x="214" y="130" width="12" height="8" rx="2" />
-        <rect class="security-packet" x="294" y="216" width="12" height="8" rx="2" />
-        <rect class="security-packet" x="214" y="300" width="12" height="8" rx="2" />
-        <rect class="security-packet" x="134" y="216" width="12" height="8" rx="2" />
-      </g>
+        {/* Verified Channel Output */}
+        <rect class="bp-frame-verified" x="340" y="40" width="100" height="58" rx="4" />
+        <text class="bp-verified-label" x="352" y="62">Cipher / Sig</text>
+        <text class="bp-sublabel" x="352" y="80">C, σ(H(M))</text>
 
-      <text x="220" y="425" text-anchor="middle">PERIMETER</text>
-      <text x="220" y="252" text-anchor="middle">ASSET</text>
-    </svg>
-    <div class="security-axis"><span>scan 01</span><span>integrity: verified</span></div>
-  </div>
+        {/* Vertical Bridge to Hash / Ledger Layer */}
+        <path class="bp-wire-dashed" d="M228 104 V142" />
+        <circle class="bp-node" cx="228" cy="142" r="5" />
+        <text class="bp-sublabel" x="240" y="145">SHA-256 / Merkle Commitment</text>
+
+        {/* Divider */}
+        <line class="bp-wire-dashed" x1="20" y1="164" x2="440" y2="164" />
+
+        {/* Layer 2: Hash Chain & Byzantine Consensus */}
+        <text class="bp-sublabel" x="20" y="186">02 / DISTRIBUTED LEDGER &amp; CONSENSUS</text>
+
+        {/* Block N-1 */}
+        <rect class="bp-frame" x="20" y="202" width="114" height="76" rx="4" />
+        <text class="bp-label" x="32" y="222">Block N-1</text>
+        <text class="bp-sublabel" x="32" y="240">prev: 0x4a9f…</text>
+        <text class="bp-sublabel" x="32" y="256">root: 0x8c1e…</text>
+        <text class="bp-sublabel" x="32" y="270">nonce: 29481</text>
+
+        {/* Hash Link N-1 -> N */}
+        <line class="bp-wire-accent" x1="134" y1="240" x2="170" y2="240" />
+        <polygon class="bp-dot" points="164,236 171,240 164,244" />
+
+        {/* Block N */}
+        <rect class="bp-frame-accent" x="172" y="202" width="118" height="76" rx="4" />
+        <text class="bp-accent-label" x="184" y="222">Block N</text>
+        <text class="bp-sublabel" x="184" y="240">prev: H(Bₙ₋₁)</text>
+        <text class="bp-sublabel" x="184" y="256">tx_root: Merkle</text>
+        <text class="bp-sublabel" x="184" y="270">state: finalized</text>
+
+        {/* Consensus Link -> PBFT Quorum */}
+        <line class="bp-wire-accent" x1="290" y1="240" x2="326" y2="240" />
+        <polygon class="bp-dot" points="320,236 327,240 320,244" />
+
+        {/* Consensus Quorum */}
+        <rect class="bp-frame-verified" x="328" y="202" width="112" height="76" rx="4" />
+        <text class="bp-verified-label" x="340" y="222">Consensus</text>
+        <text class="bp-sublabel" x="340" y="240">n ≥ 3f + 1</text>
+        <text class="bp-sublabel" x="340" y="256">PoW · PoS · PBFT</text>
+        <circle class="bp-dot-verified bp-pulse" cx="422" cy="266" r="3.5" />
+
+        {/* Bottom Reference Coordinates */}
+        <text class="bp-sublabel" x="20" y="304">CIA: Confidentiality · Integrity · Availability</text>
+        <text class="bp-sublabel" x="440" y="304" text-anchor="end">rev 2026.2</text>
+      </svg>
+    </div>
+    <figcaption class="blueprint-footer">
+      <div class="blueprint-metric">
+        <span>Syllabus</span>
+        <strong>20 Lectures</strong>
+      </div>
+      <div class="blueprint-metric">
+        <span>Focus</span>
+        <strong>Crypto &amp; DLT</strong>
+      </div>
+      <div class="blueprint-metric">
+        <span>Program</span>
+        <strong>Glasgow, UESTC</strong>
+      </div>
+    </figcaption>
+  </figure>
 )}

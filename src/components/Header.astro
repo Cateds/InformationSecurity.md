@@ -8,8 +8,15 @@ const base = import.meta.env.BASE_URL;
 <header class="site-header" transition:persist="site-header">
   <div class="header-inner">
     <a class="site-title" href={withBase("/", base)} data-astro-prefetch>
-      <span class="site-mark" aria-hidden="true"></span>
+      <span class="site-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.5 19.5 6.8v5.5c0 4.3-3.1 7.4-7.5 8.9-4.4-1.5-7.5-4.6-7.5-8.9V6.8L12 3.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+          <circle cx="12" cy="11.2" r="2" fill="currentColor" />
+          <path d="M12 13v3.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
       <span>{siteConfig.title}</span>
+      <span class="site-code">UESTC4036</span>
     </a>
     <div class="header-actions">
       <button class="search-trigger" type="button" data-search-open>
