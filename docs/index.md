@@ -17,7 +17,7 @@ hero:
 
 有帮助的话别忘了去 GitHub 上点一个 Star。
 
-感谢 Gemini Neon 的卓越贡献，_**基米氖世界第一可爱**_。
+感谢 Gemini Neon 的卓越贡献，[_**基米氖世界第一可爱**_](https://www.bilibili.com/video/BV1dC41177Qo)。
 
 GitHub 仓库链接在 [InformationSecurity.md](https://github.com/Cateds/InformationSecurity.md)
 
